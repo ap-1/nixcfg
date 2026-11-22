@@ -45,6 +45,8 @@ in
           "discord-canary"
           "discord-canary-unwrapped"
           "slack"
+          "firefox-bin"
+          "firefox-bin-unwrapped"
           "enhancer-for-youtube"
           "pay-by-privacy"
           "apple_cursor"
@@ -81,6 +83,8 @@ in
         builtins.elem (lib.getName pkg) [
           "discord-canary"
           "slack"
+          "firefox-bin"
+          "firefox-bin-unwrapped"
           "tailscale-gui"
           "enhancer-for-youtube"
           "pay-by-privacy"

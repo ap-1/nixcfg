@@ -95,6 +95,8 @@
       url = "github:hgaiser/moonshine/v0.16.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # TODO: https://github.com/NixOS/nixpkgs/pull/591542
+    nixpkgs-firefox.url = "github:NixOS/nixpkgs/master";
     # TODO: https://github.com/NixOS/nixpkgs/pull/570308
     nixpkgs-termfilepickers.url = "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers";
     oh-my-pi = {
