@@ -21,17 +21,6 @@ in
       }
     '';
 
-    # Discovery
-    services.avahi = {
-      enable = true;
-      nssmdns4 = true; # allows system to resolve .local addresses
-      publish = {
-        enable = true;
-        userServices = true; # broadcasts sunshine
-        addresses = true; # broadcasts this machine's IP
-      };
-    };
-
     # Input configuration
     hardware.uinput.enable = true;
     services.udev.extraRules = ''

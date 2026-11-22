@@ -57,16 +57,5 @@
 
       # sleep inhibitor
       users.users.anish.extraGroups = [ "moonshine" ];
-
-      # GameStream mDNS discovery
-      services.avahi = {
-        enable = true;
-        nssmdns4 = true;
-        publish = {
-          enable = true;
-          userServices = true;
-          addresses = true;
-        };
-      };
     };
 }

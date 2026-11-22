@@ -22,5 +22,16 @@ in
       tailnetOnly = true;
       credentialsFile = config.age.secrets.cloudflare-dns.path;
     };
+
+    # mDNS discovery
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true; # allows system to resolve .local addresses
+      settings.publish = {
+        disable-publishing = false;
+        disable-user-service-publishing = false; # broadcasts sunshine/moonshine
+        publish-addresses = true; # broadcasts this machine's IP
+      };
+    };
   };
 }
