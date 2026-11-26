@@ -31,9 +31,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-    # TODO: https://github.com/nix-community/nixos-apple-silicon/pull/590
     nixos-apple-silicon = {
-      url = "github:ap-1/nixos-apple-silicon/linux-asahi-7.3.4-1";
+      url = "github:nix-community/nixos-apple-silicon";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
