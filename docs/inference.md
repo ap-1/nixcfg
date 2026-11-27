@@ -7,15 +7,11 @@ mocha runs LLM inference through [Open WebUI](https://openwebui.com/) at `chat.t
 
 ## llama-server
 
-Three `llama-server` instances (from the `llama-cpp-rocm` package) run on the discrete GPU, with the iGPU masked via `ROCR_VISIBLE_DEVICES`. One serves the chat model with flash attention and q4_0 KV cache to fit 32k context in 16 GB VRAM. The other two serve bge-m3 embeddings and bge-reranker-v2-m3 reranking for Hindsight.
+A `llama-server` instance (from the `llama-cpp-rocm` package) runs the chat model on the discrete GPU, with the iGPU masked via `ROCR_VISIBLE_DEVICES`. The model is the Gemma 4 26B-A4B MoE with 64k context and a q8_0 KV cache. llama.cpp's `--fit` moves expert weights to system RAM when VRAM runs short, and the vision projector stays on the CPU.
 
 ## Open WebUI
 
 [Open WebUI](https://openwebui.com/) provides a chat interface at `chat.ts.anish.land`, authenticated via kanidm OIDC. It talks to llama-server for local models and to LiteLLM for cloud models.
-
-## Hindsight
-
-[Hindsight](https://github.com/vectorize-io/hindsight) provides persistent agent memory backed by pgvector in PostgreSQL. It uses dedicated llama-server instances for bge-m3 embeddings and bge-reranker-v2-m3 reranking, and routes LLM queries through LiteLLM. The NixOS module comes from `llm-pkgs`.
 
 ## LiteLLM
 

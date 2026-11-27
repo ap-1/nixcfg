@@ -23,7 +23,6 @@
       llamaServer
       litellm
       cliproxyapi
-      hindsight
       postgres
       hardware-control
       sunshine

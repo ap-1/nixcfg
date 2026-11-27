@@ -34,9 +34,9 @@ let
               public_key = "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM=";
             }
             {
-              url = "https://attic.xuyh0120.win/lantian";
+              url = "https://cache.lantian.pub/lantian";
               priority = 50;
-              public_key = "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=";
+              public_key = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
             }
             {
               url = "https://numtide.cachix.org";

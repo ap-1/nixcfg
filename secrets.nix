@@ -110,10 +110,6 @@ in
     anish
     mocha
   ];
-  "secrets/hindsight-env.age".publicKeys = [
-    anish
-    mocha
-  ];
   "secrets/kanidm-oauth2-pds.age".publicKeys = [
     anish
     affogato

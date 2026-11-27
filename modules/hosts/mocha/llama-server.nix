@@ -56,40 +56,18 @@ in
         };
     in
     {
-      nixpkgs.overlays = [
-        (final: prev: {
-          pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-            (pyfinal: pyprev: {
-              # mcp is only a test input
-              posthog = pyprev.posthog.override { mcp = pyfinal.mcp_1; };
-            })
-          ];
-        })
-      ];
-
       age.secrets.open-webui-oauth.file = ../../../secrets/open-webui-oauth.age;
 
       systemd.services.llama-server-chat = mkServer "chat" {
-        model = "huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-GGUF";
-        # model = "mradermacher/Qwen3.6-27B-abliterated-rMAX-GGUF:Q3_K_L";
+        model = "mudler/gemma-4-26B-A4B-it-heretic-APEX-GGUF:I-Compact";
         port = ports.llama-server-chat;
-        context = 32768;
+        context = 65536;
         extraFlags = [
           "--flash-attn on"
-          "--cache-type-k q4_0"
+          "--cache-type-k q8_0"
+          "--cache-type-v q8_0"
+          "--no-mmproj-offload"
         ];
-      };
-
-      systemd.services.llama-server-embeddings = mkServer "embeddings" {
-        model = "gpustack/bge-m3-GGUF";
-        port = ports.llama-server-embeddings;
-        extraFlags = [ "--embeddings" ];
-      };
-
-      systemd.services.llama-server-reranker = mkServer "reranker" {
-        model = "gpustack/bge-reranker-v2-m3-GGUF";
-        port = ports.llama-server-reranker;
-        extraFlags = [ "--reranking" ];
       };
 
       services.open-webui = {
