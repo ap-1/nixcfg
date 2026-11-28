@@ -11,6 +11,11 @@
       extraListen = [ "tailnet://:7297" ];
     };
 
+    systemd.services.rex = {
+      wants = [ "tailscale-online.target" ];
+      after = [ "tailscale-online.target" ];
+    };
+
     environment.sessionVariables.REX_RUNTIME_DIR = "/run/rex";
 
     networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 7297 ];
