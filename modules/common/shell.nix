@@ -61,9 +61,9 @@ in
           # tobi keeps activation alive if the ssh/wifi/tailscale session drops
           update =
             if pkgs.stdenv.hostPlatform.isDarwin then
-              "nh darwin switch --no-nom ~/nixcfg"
+              "nh darwin switch --no-rom ~/nixcfg"
             else
-              "tobi -- nh os switch --no-nom ~/nixcfg";
+              "tobi -- nh os switch --no-rom ~/nixcfg";
         };
 
         initContent = lib.mkMerge [
