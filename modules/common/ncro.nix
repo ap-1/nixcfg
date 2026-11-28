@@ -39,6 +39,11 @@ let
               public_key = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
             }
             {
+              url = "https://cache.manic.systems";
+              priority = 60;
+              public_key = "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=";
+            }
+            {
               url = "https://numtide.cachix.org";
               priority = 70;
               public_key = "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE=";

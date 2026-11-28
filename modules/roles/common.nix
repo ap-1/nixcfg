@@ -28,6 +28,7 @@
         neovim
         distributed-builds
         ncro
+        tack
         users
         ssh
       ])
@@ -59,6 +60,7 @@
         neovim
         distributed-builds
         ncro
+        tack
       ])
       ++ [
         inputs.srvos.darwinModules.mixins-terminfo

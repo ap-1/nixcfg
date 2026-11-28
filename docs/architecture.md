@@ -51,6 +51,10 @@ Applications that need PostgreSQL share one local instance per host, each declar
 
 Every host routes all substitution through [ncro](https://github.com/feel-co/ncro) (shared `ncro` module), a local cache optimizer on localhost forced as the sole substituter. Its upstreams and their signing keys are defined in that module.
 
+## Inputs
+
+Inputs are pinned with [tack](https://docs.manic.systems/tack/). Each input's `nixpkgs` follows the top-level `nixpkgs` pin. Inputs that publish a binary cache keep their own `nixpkgs` so their cached builds still match.
+
 ## Evaluation
 
 Every host replaces the `nix` commands with [iets](https://github.com/numtide/iets), a Rust reimplementation of the Nix evaluator. Anything iets does not implement, including IFD, falls back to Lix.
