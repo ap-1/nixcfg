@@ -20,7 +20,7 @@ in
         sesh
         fzf
         trzsz-ssh
-        npb
+        inputs.npb.packages.${pkgs.stdenv.hostPlatform.system}.default
         inputs.tobi.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 

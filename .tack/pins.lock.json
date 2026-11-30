@@ -21,6 +21,7 @@
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nixpkgs-firefox": "github:NixOS/nixpkgs/master",
     "nixpkgs-termfilepickers": "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers",
+    "npb": "github:ap-1/npb/lix-remote-build-outcome",
     "oh-my-pi": "github:can1357/oh-my-pi",
     "preservation": "github:nix-community/preservation",
     "rex": "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz",
@@ -217,6 +218,15 @@
     "rev": "da926f955e61e3cc0746b72bcf6cdb309ea7a4d6",
     "narHash": "sha256-FAQHIw4koOw8TFyPRRXlilLOKxXxJPj2p+/NAIgx9Wk=",
     "lastModified": 1792199369,
+    "public": true
+  },
+  "npb": {
+    "type": "github",
+    "owner": "ap-1",
+    "repo": "npb",
+    "rev": "a637962be3e5e7575ffed0838e19827fa5b8e4f6",
+    "narHash": "sha256-OzvTtoas7d0rk59zfy26iti/AfBO6XtJ2VTeeALTIGU=",
+    "lastModified": 1796045421,
     "public": true
   },
   "oh-my-pi": {

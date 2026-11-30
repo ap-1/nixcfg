@@ -92,6 +92,10 @@ url = "github:NixOS/nixpkgs/master"
 [inputs.nixpkgs-termfilepickers]
 url = "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers"
 
+# TODO: https://github.com/samestep/npb/pull/10
+[inputs.npb]
+url = "github:ap-1/npb/lix-remote-build-outcome"
+
 [inputs.oh-my-pi]
 url = "github:can1357/oh-my-pi"
 
