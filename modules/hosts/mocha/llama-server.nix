@@ -58,6 +58,8 @@ in
     {
       age.secrets.open-webui-oauth.file = ../../../secrets/open-webui-oauth.age;
 
+      environment.sessionVariables.LLAMA_CPP_BASE_URL = "http://127.0.0.1:${toString ports.llama-server-chat}";
+
       systemd.services.llama-server-chat = mkServer "chat" {
         model = "mudler/gemma-4-26B-A4B-it-heretic-APEX-GGUF:I-Compact";
         port = ports.llama-server-chat;
