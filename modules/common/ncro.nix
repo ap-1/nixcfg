@@ -44,9 +44,9 @@ let
               public_key = "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=";
             }
             {
-              url = "https://numtide.cachix.org";
+              url = "https://cache.numtide.com";
               priority = 70;
-              public_key = "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE=";
+              public_key = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
             }
             {
               url = "https://symbolics.cachix.org";
