@@ -69,7 +69,7 @@ in
         initContent = lib.mkMerge [
           (lib.mkBefore ''
             gh_token=$(${lib.getExe pkgs.gh} auth token 2>/dev/null)
-            [ -n "$gh_token" ] && export NIX_CONFIG="access-tokens = github.com=$gh_token"
+            [ -n "$gh_token" ] && export NIX_CONFIG="access-tokens = github.com=$gh_token" GH_TOKEN="$gh_token"
             unset gh_token
           '')
           ''
