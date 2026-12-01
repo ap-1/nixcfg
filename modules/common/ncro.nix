@@ -17,11 +17,13 @@ let
               url = "https://cache.nixos.org";
               priority = 10;
               public_key = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
+              narinfo_timeout = "15s";
             }
             {
               url = "https://nix-community.cachix.org";
               priority = 20;
               public_key = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
+              narinfo_timeout = "15s";
             }
             {
               url = "https://devenv.cachix.org";
@@ -71,6 +73,10 @@ let
         # Route all substitution on this host through ncro
         substituters = lib.mkForce [ "http://localhost:${toString port}" ];
         http-connections = 100;
+        initial-connect-timeout = 60;
+        max-connect-timeout = 60;
+        fallback = lib.mkForce false;
+        narinfo-cache-negative-ttl = 0;
       };
     };
 in
