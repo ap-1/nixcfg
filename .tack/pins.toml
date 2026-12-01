@@ -84,10 +84,6 @@ url = "github:nix-community/nixos-apple-silicon"
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
-# TODO: https://github.com/NixOS/nixpkgs/pull/591542
-[inputs.nixpkgs-firefox]
-url = "github:NixOS/nixpkgs/master"
-
 # TODO: https://github.com/NixOS/nixpkgs/pull/570308
 [inputs.nixpkgs-termfilepickers]
 url = "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers"
@@ -126,3 +122,7 @@ url = "git+https://tangled.org/ptr.pet/tobi?ref=main"
 
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
+
+[inputs.autolith]
+url = "github:lambda-symbolics/autolith"
+exclude_follow = ["nixpkgs"]

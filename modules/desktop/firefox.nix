@@ -18,11 +18,7 @@ in
     {
       programs.firefox = {
         enable = true;
-        package =
-          (import inputs.nixpkgs-firefox {
-            inherit (pkgs.stdenv.hostPlatform) system;
-            inherit (pkgs) config;
-          }).firefox-bin;
+        package = pkgs.firefox-bin;
         configPath = "${config.xdg.configHome}/mozilla/firefox";
 
         policies = {

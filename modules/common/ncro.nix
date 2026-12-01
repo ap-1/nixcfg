@@ -48,6 +48,11 @@ let
               priority = 70;
               public_key = "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE=";
             }
+            {
+              url = "https://symbolics.cachix.org";
+              priority = 80;
+              public_key = "symbolics.cachix.org-1:Wdgpxequ4fzP4FAckIf4MqMG9OpNxWz6CttNwiGf4AI=";
+            }
           ];
 
           cache = {

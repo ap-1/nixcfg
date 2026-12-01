@@ -1,17 +1,6 @@
 { config, ... }:
 let
   hosts = config.flake.hosts;
-
-  devenvCaches = {
-    substituters = [
-      "https://devenv.cachix.org"
-      "https://cachix.cachix.org"
-    ];
-    trusted-public-keys = [
-      "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
-      "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM="
-    ];
-  };
 in
 {
   flake.modules.nixos.nix-settings =
@@ -25,7 +14,7 @@ in
       host = hosts.${config.networking.hostName};
     in
     {
-      nix.settings = devenvCaches // {
+      nix.settings = {
         max-jobs = host.maxJobs;
         inherit (host) cores;
 
@@ -73,7 +62,7 @@ in
     {
       nix.package = pkgs.lixPackageSets.lix_2_96.lix;
 
-      nix.settings = devenvCaches // {
+      nix.settings = {
         max-jobs = host.maxJobs;
         inherit (host) cores;
       };
