@@ -53,7 +53,19 @@
           bitwarden-desktop
         ]
         ++ lib.optionals stdenv.hostPlatform.isLinux [
-          bluebubbles
+          # TODO: https://github.com/NixOS/nixpkgs/pull/590129
+          (bluebubbles.overrideAttrs (old: {
+            env = old.env // {
+              FFMPEGKIT_LOCAL_DIR = "${
+                fetchzip {
+                  name = "ffmpeg-kit-linux-x86_64-min-8.1.2";
+                  url = "https://github.com/sk3llo/ffmpeg_kit_flutter/releases/download/8.1.2-min/ffmpeg-kit-linux-x86_64-min-8.1.2.tar.gz";
+                  hash = "sha256-O5hDf12HfUzKxemp1IIuWTYd48rdPYEIIbUSP0gVRcU=";
+                  stripRoot = false;
+                }
+              }/ffmpeg-kit";
+            };
+          }))
           prismlauncher
           foot
           libnotify
