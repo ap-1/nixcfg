@@ -3,12 +3,18 @@
 
   flake.modules.homeManager.ssh =
     {
+      config,
       pkgs,
       lib,
       ...
     }:
     {
       services.ssh-agent.enable = true;
+
+      # rex shells inherit XDG_RUNTIME_DIR=/run/rex
+      sshAuthSock.initialization.bash = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
+        lib.mkForce ''export SSH_AUTH_SOCK="/run/user/$(id -u)/${config.services.ssh-agent.socket}"''
+      );
 
       programs.ssh = {
         enable = true;
