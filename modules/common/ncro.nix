@@ -2,6 +2,12 @@
 let
   port = config.flake.ports.ncro;
 
+  # iets rejects these in nix.conf
+  daemonConfig = ''
+    initial-connect-timeout = 60
+    max-connect-timeout = 60
+  '';
+
   mkNcro =
     ncroModule:
     { lib, ... }:
@@ -73,14 +79,18 @@ let
         # Route all substitution on this host through ncro
         substituters = lib.mkForce [ "http://localhost:${toString port}" ];
         http-connections = 100;
-        initial-connect-timeout = 60;
-        max-connect-timeout = 60;
         fallback = lib.mkForce false;
         narinfo-cache-negative-ttl = 0;
       };
     };
 in
 {
-  flake.modules.nixos.ncro = mkNcro inputs.ncro.nixosModules.ncro;
-  flake.modules.darwin.ncro = mkNcro inputs.ncro.darwinModules.ncro;
+  flake.modules.nixos.ncro = {
+    imports = [ (mkNcro inputs.ncro.nixosModules.ncro) ];
+    systemd.services.nix-daemon.environment.NIX_CONFIG = daemonConfig;
+  };
+  flake.modules.darwin.ncro = {
+    imports = [ (mkNcro inputs.ncro.darwinModules.ncro) ];
+    launchd.daemons.nix-daemon.serviceConfig.EnvironmentVariables.NIX_CONFIG = daemonConfig;
+  };
 }
