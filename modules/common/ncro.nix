@@ -67,8 +67,11 @@ let
         };
       };
 
-      # Route all substitution on this host through ncro
-      nix.settings.substituters = lib.mkForce [ "http://localhost:${toString port}" ];
+      nix.settings = {
+        # Route all substitution on this host through ncro
+        substituters = lib.mkForce [ "http://localhost:${toString port}" ];
+        http-connections = 100;
+      };
     };
 in
 {
