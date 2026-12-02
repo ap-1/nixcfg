@@ -9,9 +9,15 @@
         enable = true;
         package = pkgs.omp;
         settings = {
-          setupVersion = 1;
+          setupVersion = 3;
+          startup.setupWizard = false;
+          startup.checkUpdate = false;
           theme.dark = "dark-catppuccin";
+          theme.light = "light-catppuccin";
+          symbolPreset = "nerd";
+          composer.shape = "band";
           computer.enabled = true;
+          python.interpreter = lib.getExe pkgs.python3;
         };
       };
 
