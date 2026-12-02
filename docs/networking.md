@@ -15,7 +15,8 @@ sudo headscale preauthkeys create --user <id> --reusable --expiration 87600h
 cortado is joined by hand, since the nix-darwin tailscale module has no `authKeyFile` or `extraUpFlags`:
 
 ```
-sudo tailscale up --login-server=https://headscale.anish.land --auth-key=<key> --ssh --advertise-exit-node
+sudo tailscale up --login-server=https://headscale.anish.land --auth-key=<key> --advertise-exit-node
+sudo tailscale set --ssh=false
 ```
 
 ## DNS
@@ -26,4 +27,4 @@ On macOS, tailscaled writes `/etc/resolver/ts.anish.land` itself.
 
 ## Access
 
-The headscale policy allows traffic between all nodes and enables Tailscale SSH for tailnet members. On servers, SSH listens only on the `tailscale0` interface.
+The headscale policy allows traffic between all nodes. Tailscale SSH is disabled on all hosts in favor of OpenSSH. On servers, SSH listens only on the `tailscale0` interface.

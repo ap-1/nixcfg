@@ -24,6 +24,7 @@ in
   "secrets/stash-password.age".publicKeys = all;
   "secrets/opentofu.age".publicKeys = [ anish ];
   "secrets/nixbuild-ssh-key.age".publicKeys = all;
+  "secrets/nix-builder-ssh-key.age".publicKeys = all;
   "secrets/affogato-password.age".publicKeys = [
     anish
     affogato

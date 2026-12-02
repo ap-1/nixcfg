@@ -21,10 +21,11 @@ in
         useRoutingFeatures = "both"; # IP forwarding
         extraUpFlags = [
           "--login-server=https://headscale.${meta.domain}"
-          "--ssh"
           "--advertise-exit-node"
         ];
         authKeyFile = config.age.secrets.${authKey}.path;
+        # TODO: https://github.com/tailscale/tailscale/issues/22807
+        extraSetFlags = [ "--ssh=false" ];
         # TODO: https://github.com/tailscale/tailscale/pull/21758
         package = pkgs.tailscale.overrideAttrs (old: {
           patches = (old.patches or [ ]) ++ [

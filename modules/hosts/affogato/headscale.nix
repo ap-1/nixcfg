@@ -76,14 +76,6 @@ in
                   dst = [ "*:*" ];
                 }
               ];
-              ssh = [
-                {
-                  action = "accept";
-                  src = [ "autogroup:member" ];
-                  dst = [ "autogroup:self" ];
-                  users = [ "autogroup:nonroot" ];
-                }
-              ];
             }
           );
         };

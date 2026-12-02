@@ -61,6 +61,7 @@
         distributed-builds
         ncro
         tack
+        ssh
       ])
       ++ [
         inputs.srvos.darwinModules.mixins-terminfo

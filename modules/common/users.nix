@@ -8,7 +8,10 @@ in
       isNormalUser = true;
       shell = pkgs.zsh;
       extraGroups = [ "wheel" ];
-      openssh.authorizedKeys.keys = [ meta.sshKey ];
+      openssh.authorizedKeys = {
+        keys = [ meta.sshKey ];
+        keyFiles = [ meta.mldsaSshKeyFile ];
+      };
     };
 
     users.defaultUserShell = pkgs.zsh;

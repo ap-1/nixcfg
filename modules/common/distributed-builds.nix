@@ -27,6 +27,8 @@ let
 
   tailnetName = name: "${name}.${meta.tailnetDomain}";
 
+  builderKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXFfl3cS/7aQSHZY6dv8w8K3qW4ARBNfhQbFMY3eGuh nix-builder";
+
   nixbuild = "eu.nixbuild.net";
   nixbuildFeatures = [
     "benchmark"
@@ -45,6 +47,19 @@ let
     in
     {
       age.secrets.nixbuild-ssh-key.file = ../../secrets/nixbuild-ssh-key.age;
+      age.secrets.nix-builder-ssh-key.file = ../../secrets/nix-builder-ssh-key.age;
+
+      # accept offloaded builds from the other hosts
+      users.users = lib.mkMerge (
+        lib.mapAttrsToList (
+          name: b:
+          lib.mkIf (name == config.networking.hostName) {
+            ${b.sshUser}.openssh.authorizedKeys.keys = [
+              ''restrict,command="/run/current-system/sw/bin/nix-daemon --stdio" ${builderKey}''
+            ];
+          }
+        ) builders
+      );
 
       nix = {
         distributedBuilds = true;
@@ -61,6 +76,7 @@ let
             b
             // {
               hostName = tailnetName name;
+              sshKey = config.age.secrets.nix-builder-ssh-key.path;
               inherit (hosts.${name}) maxJobs;
             }
           ) others
@@ -83,16 +99,10 @@ let
       };
 
       programs.ssh = {
-        knownHosts =
-          lib.mapAttrs' (
-            name: _: lib.nameValuePair (tailnetName name) { publicKey = hosts.${name}.sshKey; }
-          ) others
-          // {
-            nixbuild = {
-              hostNames = [ nixbuild ];
-              publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIQCZc54poJ8vqawd8TraNryQeJnvH1eLpIDgbiqymM";
-            };
-          };
+        knownHosts.nixbuild = {
+          hostNames = [ nixbuild ];
+          publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIQCZc54poJ8vqawd8TraNryQeJnvH1eLpIDgbiqymM";
+        };
         extraConfig = ''
           Host ${nixbuild}
             ServerAliveInterval 60

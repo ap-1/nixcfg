@@ -1,6 +1,5 @@
 { config, ... }:
 let
-  meta = config.flake.meta;
   hosts = config.flake.hosts;
 in
 {
@@ -28,10 +27,6 @@ in
       interfaces.tailscale0.allowedTCPPorts = [ 22 ];
       allowedTCPPorts = [ 22 ];
     };
-
-    users.users.root.openssh.authorizedKeys.keys = [
-      meta.sshKey
-    ];
 
     system.stateVersion = "26.11";
   };
