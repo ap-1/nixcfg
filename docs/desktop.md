@@ -1,6 +1,6 @@
 # Desktop
 
-mocha runs [Hyprland](https://hyprland.org/) configured in Lua, with modules split into separate files. Submaps group modal keybinds; `Escape` exits any submap.
+mocha runs [Hyprland](https://hyprland.org/) configured in Lua. Submaps group modal keybinds; `Escape` exits any submap.
 
 ## Mouseless
 

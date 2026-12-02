@@ -17,7 +17,7 @@ mocha is the desktop, an mATX AMD build comprising:
 
 The Zen 5 CPU runs an LTO, znver4-tuned [CachyOS kernel](https://github.com/CachyOS/linux-cachyos) (`linuxPackages-cachyos-latest-lto-zen4`) from the [`nix-cachyos-kernel`](https://github.com/xddxdd/nix-cachyos-kernel) overlay.
 
-The EDUP card's Bluetooth firmware is not in `linux-firmware`, so the blob is vendored alongside the networking module.
+The EDUP card's Bluetooth firmware is not in `linux-firmware`, so the blob is vendored.
 
 Memory management uses a 32 GB swap partition with zswap (40% pool, zstd) and earlyoom.
 

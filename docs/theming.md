@@ -33,4 +33,4 @@ Slack uses a 4-color Catppuccin Mocha theme string (`#1E1E2E,#CBA6F7,#A6E3A1,#EB
 
 ## Firefox
 
-Firefox's chrome and content are styled by [gwfox](https://github.com/akkva/gwfox), applied through its `userChrome.css` and `userContent.css`.
+Firefox's chrome and content are styled by [gwfox](https://github.com/akkva/gwfox).

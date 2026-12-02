@@ -23,8 +23,6 @@ sudo tailscale set --ssh=false
 
 MagicDNS uses `base_domain = ts.anish.land`, so nodes resolve as `<host>.ts.anish.land`. Service aliases that aren't nodes are headscale `extra_records` generated from `flake.services.tailnet`.
 
-On macOS, tailscaled writes `/etc/resolver/ts.anish.land` itself.
-
 ## Access
 
 The headscale policy allows traffic between all nodes. Tailscale SSH is disabled on all hosts in favor of OpenSSH. On servers, SSH listens only on the `tailscale0` interface.

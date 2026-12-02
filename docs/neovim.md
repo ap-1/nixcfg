@@ -1,6 +1,6 @@
 # Neovim
 
-Plugins are managed by Neovim 0.12's built-in [`vim.pack`](https://neovim.io/doc/user/pack/). Completion, diagnostics, and navigation come from the native LSP client, with servers installed through Nix.
+Plugins are managed by Neovim's built-in [`vim.pack`](https://neovim.io/doc/user/pack/). Completion, diagnostics, and navigation come from the native LSP client.
 
 ## Linting
 

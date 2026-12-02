@@ -10,7 +10,7 @@ mocha runs a [CachyOS kernel](https://github.com/CachyOS/linux-cachyos) (see [ho
 
 [Steam](https://store.steampowered.com/) is enabled with remote play, dedicated server, and local network game transfer firewall rules open. [Proton-GE](https://github.com/GloriousEggroll/proton-ge-custom) is added as an extra compatibility tool. [Heroic Games Launcher](https://heroicgameslauncher.com/) covers Epic and GOG libraries. [Lutris](https://lutris.net/) is configured with stable Wine and Proton-GE.
 
-[Sober](https://sober.vinegarhq.org/) (Roblox) is the sole Flatpak, managed declaratively through [`nix-flatpak`](https://github.com/gmodena/nix-flatpak) with sandbox overrides for Discord rich presence and gamemode.
+[Sober](https://sober.vinegarhq.org/) (Roblox) is the sole Flatpak, managed through [`nix-flatpak`](https://github.com/gmodena/nix-flatpak) with sandbox overrides for Discord rich presence and gamemode.
 
 ## Performance tooling
 

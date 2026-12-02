@@ -7,7 +7,7 @@ mocha runs LLM inference through [Open WebUI](https://openwebui.com/) at `chat.t
 
 ## llama-server
 
-A `llama-server` instance (from the `llama-cpp-rocm` package) runs the chat model on the discrete GPU, with the iGPU masked via `ROCR_VISIBLE_DEVICES`. The model is the Gemma 4 26B-A4B MoE with 64k context and a q8_0 KV cache. llama.cpp's `--fit` moves expert weights to system RAM when VRAM runs short, and the vision projector stays on the CPU.
+A ROCm build of `llama-server` runs the chat model on the discrete GPU, with the iGPU masked via `ROCR_VISIBLE_DEVICES`. The model is the Gemma 4 26B-A4B MoE with 64k context and a q8_0 KV cache. llama.cpp's `--fit` moves expert weights to system RAM when VRAM runs short, and the vision projector stays on the CPU.
 
 ## Open WebUI
 
@@ -25,4 +25,4 @@ The NixOS module comes from [`llm-pkgs`](https://codeberg.org/anish/llm-pkgs), w
 
 ## Oh My Pi
 
-[Oh My Pi](https://ohmypi.dev/) is a coding agent harness, packaged for NixOS/nix-darwin by [`omp-nix`](https://git.molez.org/mandlm/omp-nix) and installed on desktop hosts. It connects to LiteLLM for cloud model access.
+[Oh My Pi](https://ohmypi.dev/) is a coding agent harness installed on desktop hosts.
