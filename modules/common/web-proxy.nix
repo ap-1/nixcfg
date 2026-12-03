@@ -28,9 +28,9 @@ in
           default = false;
           description = "expose 443 only on tailscale0 rather than publicly";
         };
-        credentialsFile = lib.mkOption {
+        tokenFile = lib.mkOption {
           type = lib.types.path;
-          description = "cloudflare dns-01 credentials env file";
+          description = "cloudflare api token for dns-01";
         };
         sites = lib.mkOption {
           type = lib.types.attrsOf lib.types.lines;
@@ -46,7 +46,7 @@ in
             email = meta.email;
             dnsProvider = "cloudflare";
             dnsResolver = "1.1.1.1:53";
-            environmentFile = cfg.credentialsFile;
+            credentialFiles.CLOUDFLARE_DNS_API_TOKEN_FILE = cfg.tokenFile;
           };
           certs =
             if cfg.wildcard then

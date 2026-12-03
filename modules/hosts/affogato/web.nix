@@ -9,7 +9,7 @@ in
 
     services.webProxy = {
       domain = meta.domain;
-      credentialsFile = config.age.secrets.cloudflare-dns.path;
+      tokenFile = config.age.secrets.cloudflare-dns.path;
       sites = public;
     };
   };

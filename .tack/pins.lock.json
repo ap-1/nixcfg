@@ -6,6 +6,7 @@
     "disko": "github:nix-community/disko",
     "firefox-addons": "gitlab:rycee/nur-expressions",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "headscale": "github:juanfont/headscale",
     "home-manager": "github:nix-community/home-manager",
     "iets": "github:numtide/iets",
     "import-tree": "github:vic/import-tree",
@@ -85,6 +86,15 @@
     "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
     "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
     "lastModified": 1793576659,
+    "public": true
+  },
+  "headscale": {
+    "type": "github",
+    "owner": "juanfont",
+    "repo": "headscale",
+    "rev": "2bfd6b1c53c2c03dac9edf862c94ef152b444509",
+    "narHash": "sha256-7SeZwBE5TI8mJ1RSPwclOUBjr+pxyoxzUL4ib7hAaiU=",
+    "lastModified": 1796301605,
     "public": true
   },
   "home-manager": {

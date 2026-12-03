@@ -35,7 +35,10 @@ in
 
         integration.proc.enabled = true;
 
-        headscale.api_key_path = config.age.secrets.headscale-api-key.path;
+        headscale = {
+          url = "http://127.0.0.1:8080";
+          api_key_path = config.age.secrets.headscale-api-key.path;
+        };
 
         oidc = {
           issuer = "${meta.idpUrl}/oauth2/openid/headplane";

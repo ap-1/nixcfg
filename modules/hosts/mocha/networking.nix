@@ -20,7 +20,7 @@ in
       domain = meta.tailnetDomain;
       wildcard = true;
       tailnetOnly = true;
-      credentialsFile = config.age.secrets.cloudflare-dns.path;
+      tokenFile = config.age.secrets.cloudflare-dns.path;
     };
 
     # mDNS discovery

@@ -131,3 +131,7 @@ url = "github:numtide/treefmt-nix"
 [inputs.autolith]
 url = "github:lambda-symbolics/autolith"
 exclude_follow = ["nixpkgs"]
+
+# TODO: https://github.com/juanfont/headscale/pull/3554
+[inputs.headscale]
+url = "github:juanfont/headscale"

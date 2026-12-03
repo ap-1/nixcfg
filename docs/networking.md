@@ -9,7 +9,7 @@ NixOS hosts join with a reusable headscale pre-auth key. Tailscale flags only ap
 Keys are minted on affogato:
 
 ```
-sudo headscale preauthkeys create --user <id> --reusable --expiration 87600h
+sudo headscale auth keys create <user> --reusable --expiry 87600h
 ```
 
 cortado is joined by hand, since the nix-darwin tailscale module has no `authKeyFile` or `extraUpFlags`:
@@ -22,6 +22,8 @@ sudo tailscale set --ssh=false
 ## DNS
 
 MagicDNS uses `base_domain = ts.anish.land`, so nodes resolve as `<host>.ts.anish.land`. Service aliases that aren't nodes are headscale `extra_records` generated from `flake.services.tailnet`.
+
+Nodes get certificates for their `ts.anish.land` names through `tailscale cert`. headscale answers the DNS-01 challenge in the `anish.land` Cloudflare zone.
 
 ## Access
 

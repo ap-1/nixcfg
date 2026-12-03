@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   ...
 }:
@@ -10,19 +11,16 @@ let
 in
 {
   flake.modules.nixos.affogato-headscale = { config, ... }: {
-    age.secrets.headscale-oidc = {
-      file = ../../../secrets/kanidm-oauth2-headscale.age;
-      owner = "headscale";
-      group = "headscale";
-      mode = "0440";
-    };
+    imports = [ inputs.headscale.nixosModules.default ];
+
+    age.secrets.headscale-oidc.file = ../../../secrets/kanidm-oauth2-headscale.age;
+    age.secrets.cloudflare-dns.file = ../../../secrets/cloudflare-dns.age;
 
     services.headscale = {
       enable = true;
-      address = "127.0.0.1";
-      port = 8080;
       settings = {
         server_url = "https://headscale.${meta.domain}";
+        listen_addr = "127.0.0.1:8080";
 
         dns = {
           magic_dns = true;
@@ -48,12 +46,21 @@ in
               ]
             ) tailnetAliases
           );
+
+          certificates = {
+            enabled = true;
+            zone = meta.domain; # tailnetDomain is a subdomain
+          };
+          challenge.provider = {
+            name = "cloudflare";
+            api_token = "file:\${CREDENTIALS_DIRECTORY}/cloudflare-dns";
+          };
         };
 
         oidc = {
           issuer = "${meta.idpUrl}/oauth2/openid/headscale";
           client_id = "headscale";
-          client_secret_path = config.age.secrets.headscale-oidc.path;
+          client_secret = "file:\${CREDENTIALS_DIRECTORY}/oidc-client-secret";
           scope = [
             "openid"
             "profile"
@@ -86,6 +93,10 @@ in
       wants = [ "kanidm.service" ];
       after = [ "kanidm.service" ];
       partOf = [ "kanidm.service" ];
+      serviceConfig.LoadCredential = [
+        "oidc-client-secret:${config.age.secrets.headscale-oidc.path}"
+        "cloudflare-dns:${config.age.secrets.cloudflare-dns.path}"
+      ];
     };
   };
 }
