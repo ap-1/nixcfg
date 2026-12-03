@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   meta = config.flake.meta;
 in
@@ -27,14 +27,16 @@ in
         # TODO: https://github.com/tailscale/tailscale/issues/22807
         extraSetFlags = [ "--ssh=false" ];
         # TODO: https://github.com/tailscale/tailscale/pull/21758
-        package = pkgs.tailscale.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [
-            (pkgs.fetchpatch {
-              url = "https://github.com/tailscale/tailscale/commit/d73d357b953a283bf736e422f57107efc66894e0.patch";
-              hash = "sha256-WffaDq3XvpxqySbR38YVNQTATdAj6YltfpATO0E86zM=";
-            })
-          ];
-        });
+        package =
+          inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale.overrideAttrs
+            (old: {
+              patches = (old.patches or [ ]) ++ [
+                (pkgs.fetchpatch {
+                  url = "https://github.com/tailscale/tailscale/commit/d73d357b953a283bf736e422f57107efc66894e0.patch";
+                  hash = "sha256-WffaDq3XvpxqySbR38YVNQTATdAj6YltfpATO0E86zM=";
+                })
+              ];
+            });
       };
 
       # Apply UDP GRO forwarding each time an interface comes up
@@ -51,5 +53,12 @@ in
       ];
     };
 
-  flake.modules.darwin.tailscale.services.tailscale.enable = true;
+  flake.modules.darwin.tailscale =
+    { pkgs, ... }:
+    {
+      services.tailscale = {
+        enable = true;
+        package = inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
+      };
+    };
 }

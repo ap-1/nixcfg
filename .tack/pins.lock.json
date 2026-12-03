@@ -20,6 +20,7 @@
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "nixpkgs-tailscale": "github:samuela/nixpkgs/tailscale-1.106.3",
     "nixpkgs-termfilepickers": "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers",
     "npb": "github:ap-1/npb/lix-remote-build-outcome",
     "oh-my-pi": "github:can1357/oh-my-pi",
@@ -209,6 +210,15 @@
     "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
     "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
     "lastModified": 1795911899,
+    "public": true
+  },
+  "nixpkgs-tailscale": {
+    "type": "github",
+    "owner": "samuela",
+    "repo": "nixpkgs",
+    "rev": "39ed3f560f09ea292ebab16e447c5d3b4ff3b8f5",
+    "narHash": "sha256-zDW+86+E15XvWuG0MfADdKX4qxOT1DdqsSv8UPw7tgY=",
+    "lastModified": 1796256316,
     "public": true
   },
   "nixpkgs-termfilepickers": {

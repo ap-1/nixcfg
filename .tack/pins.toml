@@ -88,6 +88,10 @@ url = "github:NixOS/nixpkgs/nixos-unstable"
 [inputs.nixpkgs-termfilepickers]
 url = "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers"
 
+# TODO https://github.com/NixOS/nixpkgs/pull/596873
+[inputs.nixpkgs-tailscale]
+url = "github:samuela/nixpkgs/tailscale-1.106.3"
+
 # TODO: https://github.com/samestep/npb/pull/10
 [inputs.npb]
 url = "github:ap-1/npb/lix-remote-build-outcome"
