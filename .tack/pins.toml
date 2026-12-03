@@ -45,6 +45,7 @@ url = "github:nix-community/home-manager"
 
 [inputs.iets]
 url = "github:numtide/iets"
+tag = "v{version}"
 exclude_follow = ["nixpkgs"]
 
 [inputs.import-tree]

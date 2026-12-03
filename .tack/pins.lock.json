@@ -100,10 +100,12 @@
     "type": "github",
     "owner": "numtide",
     "repo": "iets",
-    "rev": "3d28fa2d11a57183e9ad4e5adf21a1d58da31160",
-    "narHash": "sha256-+VRxtr9rbglHvzoJMO9H43zINU3ZOlkopKFoJE9SK/Y=",
-    "lastModified": 1796110157,
-    "public": true
+    "rev": "264a6e8b331e17d9bf69401033c827df45305751",
+    "narHash": "sha256-Ha54qPd8zLns/VhqLHMZS7rPCakrY2WVQKuJm/VfvpA=",
+    "lastModified": 1796246997,
+    "public": true,
+    "tag": "v0.3.0",
+    "version": "0.3.0"
   },
   "import-tree": {
     "type": "github",
