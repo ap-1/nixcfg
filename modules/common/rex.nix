@@ -9,6 +9,8 @@
       group = "users";
       socketMode = "0600";
       extraListen = [ "tailnet://:7297" ];
+      # rex nodes owned by oidc user
+      tailnetAllowIdentified = true;
     };
 
     systemd.services.rex = {
