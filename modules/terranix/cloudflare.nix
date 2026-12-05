@@ -45,9 +45,15 @@ in
           {
             terraform = {
               required_version = ">= 1.10";
-              required_providers.cloudflare = {
-                source = "cloudflare/cloudflare";
-                version = "~> 5.0";
+              required_providers = {
+                cloudflare = {
+                  source = "cloudflare/cloudflare";
+                  version = "~> 5.0";
+                };
+                porkbun = {
+                  source = "jianyuan/porkbun";
+                  version = "~> 0.4.0";
+                };
               };
 
               backend.s3 = {
@@ -94,6 +100,34 @@ in
                 ttl = 1;
                 proxied = true;
               };
+            };
+
+            resource.cloudflare_zone_setting = {
+              always_use_https = {
+                zone_id = zoneId;
+                setting_id = "always_use_https";
+                value = "on";
+              };
+
+              # tunnel services only, public services terminate tls at caddy
+              min_tls_version = {
+                zone_id = zoneId;
+                setting_id = "min_tls_version";
+                value = "1.3";
+              };
+            };
+
+            resource.cloudflare_zone_dnssec.this = {
+              zone_id = zoneId;
+              status = "active";
+            };
+
+            resource.porkbun_dnssec_record.this = {
+              domain = meta.domain;
+              key_tag = "\${tostring(cloudflare_zone_dnssec.this.key_tag)}";
+              alg = "\${cloudflare_zone_dnssec.this.algorithm}";
+              digest_type = "\${cloudflare_zone_dnssec.this.digest_type}";
+              digest = "\${cloudflare_zone_dnssec.this.digest}";
             };
           }
         ];

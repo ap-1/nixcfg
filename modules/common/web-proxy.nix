@@ -58,10 +58,15 @@ in
         services.caddy = {
           enable = true;
           virtualHosts = lib.mapAttrs' (
-            name: extraConfig:
+            name: site:
             lib.nameValuePair "${name}.${cfg.domain}" {
               useACMEHost = if cfg.wildcard then cfg.domain else "${name}.${cfg.domain}";
-              inherit extraConfig;
+              extraConfig = ''
+                tls {
+                  protocols tls1.3
+                }
+                ${site}
+              '';
             }
           ) cfg.sites;
         };
