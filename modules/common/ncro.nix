@@ -61,6 +61,11 @@ let
               priority = 80;
               public_key = "symbolics.cachix.org-1:Wdgpxequ4fzP4FAckIf4MqMG9OpNxWz6CttNwiGf4AI=";
             }
+            {
+              url = "https://cache.scottylabs.org";
+              priority = 90;
+              public_key = "deploy-01.scottylabs.org-1:TtFRYjsx76lUXkCDvobNkTFZGOeLZFKTzdKX9oyiCcY=";
+            }
           ];
 
           cache = {
