@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.cliproxyapi =
+  flake.modules.nixos.mocha-cliproxyapi =
     {
       config,
       ...

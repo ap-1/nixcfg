@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.moonshine =
+  flake.modules.nixos.mocha-moonshine =
     { pkgs, ... }:
     let
       # shut down a running desktop Steam so the streamed instance becomes primary

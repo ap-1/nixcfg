@@ -13,6 +13,7 @@
       macchiato-configuration
       macchiato-hardware-configuration
       filechooser
+      rex
     ];
   };
 }

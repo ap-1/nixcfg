@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.games = { pkgs, ... }: {
+  flake.modules.nixos.mocha-games = { pkgs, ... }: {
     nixpkgs.config.permittedInsecurePackages = [
       "openssl-1.1.1w"
     ];
@@ -43,7 +43,7 @@
     users.users.anish.extraGroups = [ "gamemode" ];
   };
 
-  flake.modules.homeManager.games = { pkgs, ... }: {
+  flake.modules.homeManager.mocha-games = { pkgs, ... }: {
     programs.lutris = {
       enable = true;
       extraPackages = with pkgs; [

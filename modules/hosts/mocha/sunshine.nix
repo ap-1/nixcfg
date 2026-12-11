@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.sunshine = { pkgs, ... }: {
+  flake.modules.nixos.mocha-sunshine = { pkgs, ... }: {
     services.sunshine = {
       enable = true;
       autoStart = true;

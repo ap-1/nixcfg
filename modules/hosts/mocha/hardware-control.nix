@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.hardware-control = { pkgs, ... }: {
+  flake.modules.nixos.mocha-hardware-control = { pkgs, ... }: {
     # Fan curves (CoolerControl)
     programs.coolercontrol.enable = true;
     services.webProxy.sites.fans = "reverse_proxy http://127.0.0.1:11987";

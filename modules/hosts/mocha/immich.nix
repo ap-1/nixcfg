@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.immich = { config, ... }: {
+  flake.modules.nixos.mocha-immich = { config, ... }: {
     age.secrets.kanidm-oauth2-immich = {
       file = ../../../secrets/kanidm-oauth2-immich.age;
       owner = "immich";

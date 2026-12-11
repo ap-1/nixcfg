@@ -7,7 +7,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.litellm = { config, ... }: {
+  flake.modules.nixos.mocha-litellm = { config, ... }: {
     imports = [ inputs.llm-pkgs.nixosModules.litellm ];
 
     age.secrets.litellm-env.file = ../../../secrets/litellm-env.age;

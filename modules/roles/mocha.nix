@@ -2,11 +2,11 @@
   flake.modules.homeManager.mocha = {
     imports = with config.flake.modules.homeManager; [
       filechooser
-      flatpak
+      mocha-flatpak
       theme
       hyprland
       waybar
-      games
+      mocha-games
     ];
   };
 
@@ -17,18 +17,18 @@
       mocha-networking
       mocha-memory
       mocha-gpu
-      media-server
-      immich
-      stashapp
-      suwayomi
-      llamaServer
-      litellm
-      cliproxyapi
-      postgres
-      hardware-control
-      sunshine
-      games
-      flatpak
+      mocha-media-server
+      mocha-immich
+      mocha-stashapp
+      mocha-suwayomi
+      mocha-llama-server
+      mocha-litellm
+      mocha-cliproxyapi
+      mocha-postgres
+      mocha-hardware-control
+      mocha-sunshine
+      mocha-games
+      mocha-flatpak
       filechooser
       rex
     ];

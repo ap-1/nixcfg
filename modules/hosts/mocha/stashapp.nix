@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.stashapp = { config, ... }: {
+  flake.modules.nixos.mocha-stashapp = { config, ... }: {
     age.secrets.stash-jwt = {
       file = ../../../secrets/stash-jwt.age;
       owner = "stash";

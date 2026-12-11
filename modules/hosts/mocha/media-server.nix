@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.media-server = { ... }: {
+  flake.modules.nixos.mocha-media-server = { ... }: {
     users = {
       groups.media = { };
       users.anish.extraGroups = [ "media" ];

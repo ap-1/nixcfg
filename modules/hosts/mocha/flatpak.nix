@@ -1,7 +1,7 @@
 { inputs, ... }: {
-  flake.modules.nixos.flatpak.services.flatpak.enable = true;
+  flake.modules.nixos.mocha-flatpak.services.flatpak.enable = true;
 
-  flake.modules.homeManager.flatpak = { ... }: {
+  flake.modules.homeManager.mocha-flatpak = { ... }: {
     imports = [
       inputs.nix-flatpak.homeManagerModules.nix-flatpak
     ];
