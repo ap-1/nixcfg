@@ -16,6 +16,7 @@
       mocha-hardware-configuration
       mocha-networking
       mocha-memory
+      mocha-gpu
       media-server
       immich
       stashapp
