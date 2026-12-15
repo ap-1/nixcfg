@@ -6,8 +6,8 @@
       cores = 4;
       ietsWorkers = 8;
       tailnet = {
-        ipv4 = "100.64.0.1";
-        ipv6 = "fd7a:115c:a1e0::1";
+        ipv4 = "100.64.0.9";
+        ipv6 = "fd7a:115c:a1e0::9";
       };
     };
     macchiato = {
@@ -27,8 +27,8 @@
       cores = 8;
       ietsWorkers = 12;
       tailnet = {
-        ipv4 = "100.64.0.2";
-        ipv6 = "fd7a:115c:a1e0::2";
+        ipv4 = "100.64.0.10";
+        ipv6 = "fd7a:115c:a1e0::a";
       };
     };
     affogato = {
@@ -38,8 +38,8 @@
       cores = 3;
       ietsWorkers = 4;
       tailnet = {
-        ipv4 = "100.64.0.3";
-        ipv6 = "fd7a:115c:a1e0::3";
+        ipv4 = "100.64.0.11";
+        ipv6 = "fd7a:115c:a1e0::b";
       };
       publicIpv4 = "167.233.47.157";
       publicIpv6 = "2a01:4f8:1c18:fd::1";
