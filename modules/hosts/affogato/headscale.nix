@@ -69,7 +69,7 @@ in
           ];
           pkce.enabled = true;
           allowed_groups = [ "headscale.access@${meta.idpDomain}" ];
-          only_start_if_oidc_is_available = true;
+          require_provider_at_startup = true;
         };
 
         policy = {
