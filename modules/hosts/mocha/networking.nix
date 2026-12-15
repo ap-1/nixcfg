@@ -14,6 +14,8 @@ in
       '')
     ];
 
+    networking.wireless.iwd.settings.DriverQuirks.PowerSaveDisable = "mt7925e";
+
     age.secrets.cloudflare-dns.file = ../../../secrets/cloudflare-dns.age;
 
     services.webProxy = {
