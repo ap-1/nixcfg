@@ -1,42 +1,24 @@
-{ config, inputs, ... }:
-let
-  meta = config.flake.meta;
-in
 {
   flake.modules.nixos.tailscale =
-    { config, pkgs, ... }:
-    let
-      authKey = "headscale-authkey-${config.networking.hostName}";
-    in
+    { pkgs, ... }:
     {
-      age.secrets.${authKey} = {
-        file = ../../secrets/${authKey}.age;
-        owner = "root";
-        group = "root";
-        mode = "0400";
-      };
-
       services.tailscale = {
         enable = true;
         useRoutingFeatures = "both"; # IP forwarding
-        extraUpFlags = [
-          "--login-server=https://headscale.${meta.domain}"
+        # TODO: https://github.com/tailscale/tailscale/issues/22807
+        extraSetFlags = [
+          "--ssh=false"
           "--advertise-exit-node"
         ];
-        authKeyFile = config.age.secrets.${authKey}.path;
-        # TODO: https://github.com/tailscale/tailscale/issues/22807
-        extraSetFlags = [ "--ssh=false" ];
         # TODO: https://github.com/tailscale/tailscale/pull/21758
-        package =
-          inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale.overrideAttrs
-            (old: {
-              patches = (old.patches or [ ]) ++ [
-                (pkgs.fetchpatch {
-                  url = "https://github.com/tailscale/tailscale/commit/d73d357b953a283bf736e422f57107efc66894e0.patch";
-                  hash = "sha256-WffaDq3XvpxqySbR38YVNQTATdAj6YltfpATO0E86zM=";
-                })
-              ];
-            });
+        package = pkgs.tailscale.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [
+            (pkgs.fetchpatch {
+              url = "https://github.com/tailscale/tailscale/commit/d73d357b953a283bf736e422f57107efc66894e0.patch";
+              hash = "sha256-WffaDq3XvpxqySbR38YVNQTATdAj6YltfpATO0E86zM=";
+            })
+          ];
+        });
       };
 
       # Apply UDP GRO forwarding each time an interface comes up
@@ -55,10 +37,26 @@ in
 
   flake.modules.darwin.tailscale =
     { pkgs, ... }:
+    let
+      package = pkgs.tailscale.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          # TODO: https://github.com/tailscale/tailscale/pull/18202
+          (pkgs.fetchpatch {
+            url = "https://github.com/tailscale/tailscale/commit/f417eda370d18792894d336cf1ee576a372cfc85.patch";
+            hash = "sha256-JusxAIQ72Uqn6OMcA6xFn8OEqNLrmGZxoDQU6CBPLVs=";
+          })
+        ];
+      });
+    in
     {
       services.tailscale = {
         enable = true;
-        package = inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
+        inherit package;
+        extraSetFlags = [
+          "--ssh=false"
+          "--advertise-exit-node=false"
+          "--exit-node-allow-lan-access"
+        ];
       };
     };
 }

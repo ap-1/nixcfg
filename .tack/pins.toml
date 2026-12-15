@@ -67,8 +67,10 @@ url = "github:manic-systems/ncro"
 url = "github:xddxdd/nix-cachyos-kernel/release"
 exclude_follow = ["nixpkgs"]
 
+# TODO: https://github.com/nix-darwin/nix-darwin/pull/1815
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin"
+patches = ["https://github.com/nix-darwin/nix-darwin/pull/1815"]
 
 [inputs.nix-flatpak]
 url = "github:gmodena/nix-flatpak"
@@ -88,10 +90,6 @@ url = "github:NixOS/nixpkgs/nixos-unstable"
 # TODO: https://github.com/NixOS/nixpkgs/pull/570308
 [inputs.nixpkgs-termfilepickers]
 url = "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers"
-
-# TODO https://github.com/NixOS/nixpkgs/pull/596873
-[inputs.nixpkgs-tailscale]
-url = "github:samuela/nixpkgs/tailscale-1.106.3"
 
 # TODO: https://github.com/samestep/npb/pull/10
 [inputs.npb]

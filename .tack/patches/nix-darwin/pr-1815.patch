@@ -1,0 +1,48 @@
+diff --git a/modules/services/tailscale.nix b/modules/services/tailscale.nix
+index e7d6b0d47..0441eeaba 100644
+--- a/modules/services/tailscale.nix
++++ b/modules/services/tailscale.nix
+@@ -5,6 +5,14 @@ with lib;
+ let
+   cfg = config.services.tailscale;
+ 
++  tailscaledSetScript = pkgs.writeShellScript "tailscaled-set" ''
++    for _ in $(seq 1 60); do
++      ${lib.getExe cfg.package} set ${escapeShellArgs cfg.extraSetFlags} && exit 0
++      sleep 1
++    done
++    exit 1
++  '';
++
+ in
+ {
+   imports = [
+@@ -37,6 +45,13 @@ in
+         all non-MagicDNS queries WILL fail.
+       '';
+     };
++
++    extraSetFlags = mkOption {
++      description = "Extra flags to pass to {command}`tailscale set`.";
++      type = types.listOf types.str;
++      default = [ ];
++      example = [ "--advertise-exit-node" ];
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -61,6 +76,14 @@ in
+       };
+     };
+ 
++    launchd.daemons.tailscaled-set = mkIf (cfg.extraSetFlags != [ ]) {
++      command = "${tailscaledSetScript}";
++      serviceConfig = {
++        Label = "com.tailscale.tailscaled-set";
++        RunAtLoad = true;
++      };
++    };
++
+     networking.dns = mkIf cfg.overrideLocalDns [ "100.100.100.100" ];
+ 
+     # Ensures Tailscale MagicDNS always works even without adding 100.100.100.100 to DNS servers

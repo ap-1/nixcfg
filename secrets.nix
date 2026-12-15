@@ -66,22 +66,6 @@ in
     anish
     affogato
   ];
-  "secrets/headscale-authkey-mocha.age".publicKeys = [
-    anish
-    mocha
-  ];
-  "secrets/headscale-authkey-affogato.age".publicKeys = [
-    anish
-    affogato
-  ];
-  "secrets/headscale-authkey-cortado.age".publicKeys = [
-    anish
-    cortado
-  ];
-  "secrets/headscale-authkey-macchiato.age".publicKeys = [
-    anish
-    macchiato
-  ];
   "secrets/kanidm-oauth2-immich.age".publicKeys = [
     anish
     affogato

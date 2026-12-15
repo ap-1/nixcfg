@@ -83,6 +83,7 @@ in
                   dst = [ "*:*" ];
                 }
               ];
+              autoApprovers.exitNode = [ "i@anish.land" ];
             }
           );
         };

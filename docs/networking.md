@@ -4,19 +4,10 @@ The fleet runs on a self-hosted [headscale](https://headscale.net/) control plan
 
 ## Joining a host
 
-NixOS hosts join with a reusable headscale pre-auth key. Tailscale flags only apply when a host authenticates. Logging out with `tailscale logout` and restarting `tailscaled-autoconnect` makes it authenticate again.
-
-Keys are minted on affogato:
+Hosts join as the OIDC user `i@anish.land` by logging in through the browser:
 
 ```
-sudo headscale auth keys create <user> --reusable --expiry 87600h
-```
-
-cortado is joined by hand, since the nix-darwin tailscale module has no `authKeyFile` or `extraUpFlags`:
-
-```
-sudo tailscale up --login-server=https://headscale.anish.land --auth-key=<key> --advertise-exit-node
-sudo tailscale set --ssh=false
+sudo tailscale up --login-server=https://headscale.anish.land
 ```
 
 ## DNS
@@ -27,4 +18,4 @@ Nodes get certificates for their `ts.anish.land` names through `tailscale cert`.
 
 ## Access
 
-The headscale policy allows traffic between all nodes. Tailscale SSH is disabled on all hosts in favor of OpenSSH. On servers, SSH listens only on the `tailscale0` interface.
+The headscale policy allows traffic between all nodes and auto-approves exit nodes owned by `i@anish.land`. Tailscale SSH is disabled on all hosts in favor of OpenSSH. On servers, SSH listens only on the `tailscale0` interface.
