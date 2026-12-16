@@ -21,6 +21,8 @@
         };
       };
 
+      home.sessionVariables.PI_AGY_PATH = lib.getExe pkgs.antigravity-cli;
+
       # expose AX trees for computer use
       dconf.settings = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         "org/gnome/desktop/interface".toolkit-accessibility = true;

@@ -44,6 +44,7 @@
           jujutsu
           rustup
           elan
+          antigravity-cli
           inputs.autolith.packages.${stdenv.hostPlatform.system}.default
         ]
         ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform slack) [

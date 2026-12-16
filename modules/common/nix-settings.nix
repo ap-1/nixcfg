@@ -42,10 +42,10 @@ in
           "spotify"
           "steam"
           "steam-unwrapped"
-          "tetrio-desktop"
           "open-webui"
           "bluebubbles"
           "objectbox-linux" # bluebubbles
+          "antigravity-cli"
         ];
     };
 
@@ -81,7 +81,7 @@ in
           "spotify"
           "shottr"
           "mos"
-          "tetrio-desktop"
+          "antigravity-cli"
         ];
     };
 }
