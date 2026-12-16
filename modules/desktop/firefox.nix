@@ -32,7 +32,18 @@
         profiles.default = {
           search = {
             force = true;
-            default = "ddg";
+            default = "ddg-noai";
+            engines.ddg-noai = {
+              name = "DuckDuckGo (no AI)";
+              urls = [
+                { template = "https://noai.duckduckgo.com/?q={searchTerms}"; }
+                {
+                  template = "https://duckduckgo.com/ac/?q={searchTerms}&type=list";
+                  type = "application/x-suggestions+json";
+                }
+              ];
+              iconMapObj."16" = "https://duckduckgo.com/favicon.ico";
+            };
           };
 
           extensions = {
