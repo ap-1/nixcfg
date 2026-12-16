@@ -58,6 +58,10 @@
               directory = ".config/gh";
               mode = "0700";
             }
+            {
+              directory = ".config/sops";
+              mode = "0700";
+            }
             "nixcfg"
           ];
           files = [

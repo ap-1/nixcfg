@@ -41,7 +41,7 @@ Caddy certificates are issued over the Cloudflare DNS-01 challenge, and OIDC-gat
 
 ## Persistence
 
-affogato's root filesystem is a tmpfs, recreated empty on every boot; only the `/nix` and `/persist` btrfs subvolumes survive. State is carried across reboots by the [preservation](https://github.com/nix-community/preservation) module, which restores a fixed set of paths from `/persist`. These cover service state under `/var/lib`, the nightly database dumps, systemd and nixos state, machine identity (`/etc/machine-id` and the SSH host keys), logs, and the `anish` home. mocha, cortado, and macchiato use ordinary persistent root filesystems.
+affogato's root filesystem is a tmpfs, recreated empty on every boot; only the `/nix` and `/persist` btrfs subvolumes survive. State that must outlive a reboot is restored from `/persist` by the [preservation](https://github.com/nix-community/preservation) module. mocha, cortado, and macchiato use ordinary persistent root filesystems.
 
 ## Databases
 
