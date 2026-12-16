@@ -1,7 +1,4 @@
-{ config, inputs, ... }:
-let
-  meta = config.flake.meta;
-in
+{ inputs, ... }:
 {
   flake.modules.homeManager.firefox =
     {
@@ -25,12 +22,9 @@ in
           DisableAppUpdate = true;
           DisableTelemetry = true;
           DisableFirefoxStudies = true;
+          # use system dnscrypt-proxy
           DNSOverHTTPS = {
-            Enabled = true;
-            ProviderURL = "https://mozilla.cloudflare-dns.com/dns-query";
-            Fallback = false;
-            # tailnet names only exist in MagicDNS
-            ExcludedDomains = [ meta.tailnetDomain ];
+            Enabled = false;
             Locked = true;
           };
         };

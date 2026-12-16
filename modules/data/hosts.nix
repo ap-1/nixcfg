@@ -5,6 +5,12 @@
       maxJobs = 6;
       cores = 4;
       ietsWorkers = 8;
+      dnsRelays = [
+        "dnscry.pt-anon-newyork-ipv4"
+        "anon-cs-nyc"
+        "anon-cs-dc"
+        "dnscry.pt-anon-montreal-ipv4"
+      ];
       tailnet = {
         ipv4 = "100.64.0.9";
         ipv6 = "fd7a:115c:a1e0::9";
@@ -15,6 +21,12 @@
       maxJobs = 6;
       cores = 4;
       ietsWorkers = 8;
+      dnsRelays = [
+        "dnscry.pt-anon-newyork-ipv4"
+        "anon-cs-nyc"
+        "anon-cs-dc"
+        "dnscry.pt-anon-montreal-ipv4"
+      ];
       tailnet = {
         ipv4 = "100.64.0.5";
         ipv6 = "fd7a:115c:a1e0::5";
@@ -26,6 +38,12 @@
       maxJobs = 8;
       cores = 8;
       ietsWorkers = 12;
+      dnsRelays = [
+        "dnscry.pt-anon-ashburn-ipv4"
+        "anon-cs-dc"
+        "dnscry.pt-anon-newyork-ipv4"
+        "anon-cs-nyc"
+      ];
       tailnet = {
         ipv4 = "100.64.0.10";
         ipv6 = "fd7a:115c:a1e0::a";
@@ -37,6 +55,12 @@
       maxJobs = 1;
       cores = 3;
       ietsWorkers = 4;
+      dnsRelays = [
+        "anon-tidepeers"
+        "dnscry.pt-anon-nuremberg-ipv4"
+        "anon-cs-de"
+        "dnscry.pt-anon-frankfurt02-ipv4"
+      ];
       tailnet = {
         ipv4 = "100.64.0.11";
         ipv6 = "fd7a:115c:a1e0::b";
