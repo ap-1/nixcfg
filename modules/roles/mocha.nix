@@ -27,6 +27,7 @@
       mocha-postgres
       mocha-hardware-control
       mocha-sunshine
+      mocha-glkvm
       mocha-games
       mocha-flatpak
       filechooser
