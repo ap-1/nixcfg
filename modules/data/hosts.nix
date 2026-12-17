@@ -6,10 +6,10 @@
       cores = 4;
       ietsWorkers = 8;
       dnsRelays = [
-        "dnscry.pt-anon-newyork-ipv4"
-        "anon-cs-nyc"
         "anon-cs-dc"
-        "dnscry.pt-anon-montreal-ipv4"
+        "dnscry.pt-anon-atlanta-ipv4"
+        "dnscry.pt-anon-toronto02-ipv4"
+        "dnscry.pt-anon-detroit-ipv4"
       ];
       tailnet = {
         ipv4 = "100.64.0.9";
@@ -22,10 +22,10 @@
       cores = 4;
       ietsWorkers = 8;
       dnsRelays = [
-        "dnscry.pt-anon-newyork-ipv4"
-        "anon-cs-nyc"
         "anon-cs-dc"
-        "dnscry.pt-anon-montreal-ipv4"
+        "dnscry.pt-anon-atlanta-ipv4"
+        "dnscry.pt-anon-toronto02-ipv4"
+        "dnscry.pt-anon-detroit-ipv4"
       ];
       tailnet = {
         ipv4 = "100.64.0.5";
@@ -39,10 +39,10 @@
       cores = 8;
       ietsWorkers = 12;
       dnsRelays = [
-        "dnscry.pt-anon-ashburn-ipv4"
         "anon-cs-dc"
-        "dnscry.pt-anon-newyork-ipv4"
-        "anon-cs-nyc"
+        "dnscry.pt-anon-chicago-ipv4"
+        "anon-cs-il"
+        "dnscry.pt-anon-atlanta-ipv4"
       ];
       tailnet = {
         ipv4 = "100.64.0.10";
