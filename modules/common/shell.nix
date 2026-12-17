@@ -35,15 +35,6 @@ in
         enable = true;
         enableZshIntegration = false;
       };
-      programs.tmux = {
-        enable = true;
-        mouse = true;
-        historyLimit = 50000;
-        extraConfig = ''
-          set -g set-clipboard on
-          set -as terminal-features ',*:clipboard'
-        '';
-      };
 
       programs.eza = {
         enable = true;
