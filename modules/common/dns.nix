@@ -18,6 +18,7 @@ let
       "149.112.112.112:53"
     ];
     ignore_system_dns = true;
+    log_level = 1;
     sources = {
       quad9 = {
         urls = [ "https://quad9.net/dnscrypt/quad9-resolvers.md" ];
