@@ -77,6 +77,11 @@ in
     {
       services.ssh-agent.enable = true;
 
+      # Keep unlocked keys across home-manager switches
+      systemd.user.services = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        ssh-agent.Unit.X-SwitchMethod = "keep-old";
+      };
+
       # rex shells inherit XDG_RUNTIME_DIR=/run/rex
       sshAuthSock.initialization.bash = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
         lib.mkForce ''export SSH_AUTH_SOCK="/run/user/$(id -u)/${config.services.ssh-agent.socket}"''
