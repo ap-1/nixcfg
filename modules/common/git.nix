@@ -8,7 +8,7 @@ in
       enable = true;
       signing = {
         format = "openpgp";
-        key = "B1CA832135A8C503";
+        key = meta.signingKey;
         signByDefault = true;
         signer = "${pkgs.sequoia-chameleon-gnupg}/bin/gpg-sq";
       };
@@ -36,7 +36,7 @@ in
         };
         signing = {
           backend = "gpg";
-          key = "B1CA832135A8C503";
+          key = meta.signingKey;
           behavior = "own";
           backends.gpg.program = "${pkgs.sequoia-chameleon-gnupg}/bin/gpg-sq";
         };

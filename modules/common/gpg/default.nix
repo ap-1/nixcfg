@@ -1,6 +1,8 @@
-{ ... }:
+{ config, ... }:
 let
-  # nettle has no PQC so use openssl
+  meta = config.flake.meta;
+
+  # nettle has no PQC, so use openssl
   sqPqcOverlay = _: prev: {
     sequoia-sq = prev.sequoia-sq.overrideAttrs (old: {
       cargoBuildNoDefaultFeatures = true;
@@ -45,6 +47,10 @@ in
         sequoia-sq
         sequoia-chameleon-gnupg
       ];
+
+      home.file.".gnupg/gpg.conf".text = ''
+        default-key ${meta.signingKey}
+      '';
 
       services.gpg-agent = {
         enable = true;
