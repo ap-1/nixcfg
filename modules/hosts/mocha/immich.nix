@@ -1,23 +1,34 @@
 { config, ... }:
 let
   meta = config.flake.meta;
+  node = config.flake.dns.land.anish.ts.immich;
 in
 {
-  flake.modules.nixos.mocha = { config, ... }: {
-    age.secrets.kanidm-oauth2-immich = {
-      file = ../../../secrets/kanidm-oauth2-immich.age;
+  flake.dns.land.anish.ts.immich = {
+    HOST = "mocha";
+    PROXY.port = 12283;
+    OIDC = {
+      client = "immich";
+      display = "Immich";
+      origins = [
+        "https://${node.FQDN}/auth/login"
+        "https://${node.FQDN}/user-settings"
+        "app.immich:///oauth-callback"
+      ];
+    };
+    SECRETS.kanidm-oauth2-immich = {
       owner = "immich";
       group = "immich";
     };
+  };
 
-    services.webProxy.sites.immich = "reverse_proxy http://127.0.0.1:12283";
-
+  flake.modules.nixos.mocha = { config, ... }: {
     services.postgresApps.immich = { };
 
     services.immich = {
       enable = true;
       host = "127.0.0.1";
-      port = 12283;
+      inherit (node.PROXY) port;
       mediaLocation = "/media/immich";
       machine-learning.enable = true;
 

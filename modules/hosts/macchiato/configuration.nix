@@ -1,5 +1,26 @@
 { inputs, ... }:
 {
+  flake.dns.land.anish.ts.macchiato = {
+    SYSTEM = {
+      platform = "aarch64-linux";
+      desktop = true;
+    };
+    A = "100.64.0.5";
+    AAAA = "fd7a:115c:a1e0::5";
+    SSH.key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOYheUYlQZYREPgEKC/LEhgDLgzO0axxm5vTrzIBGIKg root@macchiato";
+    NIX = {
+      maxJobs = 6;
+      cores = 4;
+      ietsWorkers = 8;
+    };
+    DNSCRYPT.relays = [
+      "anon-cs-dc"
+      "dnscry.pt-anon-atlanta-ipv4"
+      "dnscry.pt-anon-toronto02-ipv4"
+      "dnscry.pt-anon-detroit-ipv4"
+    ];
+  };
+
   flake.modules.nixos.macchiato = {
     imports = [ inputs.nixos-apple-silicon.nixosModules.apple-silicon-support ];
 

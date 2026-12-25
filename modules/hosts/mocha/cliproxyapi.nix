@@ -1,13 +1,15 @@
 {
+  flake.dns.land.anish.ts.mocha.SECRETS = {
+    cliproxyapi-api-key = { };
+    cliproxyapi-management = { };
+  };
+
   flake.modules.nixos.mocha =
     {
       config,
       ...
     }:
     {
-      age.secrets.cliproxyapi-api-key.file = ../../../secrets/cliproxyapi-api-key.age;
-      age.secrets.cliproxyapi-management.file = ../../../secrets/cliproxyapi-management.age;
-
       services.cliproxyapi = {
         enable = true;
         settings = {

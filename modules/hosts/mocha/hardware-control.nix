@@ -1,8 +1,12 @@
 {
+  flake.dns.land.anish.ts.fans = {
+    HOST = "mocha";
+    PROXY.port = 11987;
+  };
+
   flake.modules.nixos.mocha = { pkgs, ... }: {
     # Fan curves (CoolerControl)
     programs.coolercontrol.enable = true;
-    services.webProxy.sites.fans = "reverse_proxy http://127.0.0.1:11987";
 
     # RGB (OpenRGB)
     services.hardware.openrgb = {

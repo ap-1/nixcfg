@@ -1,6 +1,6 @@
 { config, inputs, ... }:
 let
-  hosts = config.flake.hosts;
+  inherit (config.dns) hosts;
 in
 {
   flake.modules.nixos.common =
@@ -24,7 +24,7 @@ in
       environment.systemPackages = [ (lib.hiPrio iets) ];
       nix.package = lib.mkForce (inputs.iets.lib.mkClassic pkgs iets config.iets.classic.nix);
 
-      environment.variables.IETS_WORKERS = toString hosts.${config.networking.hostName}.ietsWorkers;
+      environment.variables.IETS_WORKERS = toString hosts.${config.networking.hostName}.NIX.ietsWorkers;
     };
 
   flake.modules.darwin.common =
@@ -43,6 +43,6 @@ in
         (lib.hiPrio (inputs.iets.lib.mkClassic pkgs iets config.nix.package))
       ];
 
-      environment.variables.IETS_WORKERS = toString hosts.${config.networking.hostName}.ietsWorkers;
+      environment.variables.IETS_WORKERS = toString hosts.${config.networking.hostName}.NIX.ietsWorkers;
     };
 }

@@ -1,32 +1,39 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
-  meta = config.flake.meta;
-  tunnel = config.flake.services.tunnel;
-  tunnelId = config.flake.hosts.affogato.cloudflareTunnel;
+  tunnelId = config.dns.hosts.affogato.TUNNEL;
+
+  tunneled = lib.filter (
+    node: node.HOST == "affogato" && node.PROXY != null && node.PROXY.tunnel
+  ) config.dns.nodes;
+
+  ingress =
+    { url, scheme, ... }:
+    if scheme == "https" then
+      {
+        service = url;
+        originRequest.noTLSVerify = true;
+      }
+    else
+      url;
 in
 {
-  flake.modules.nixos.affogato =
-    {
-      config,
-      lib,
-      ...
-    }:
-    {
-      age.secrets.cloudflared-tunnel.file = ../../../secrets/cloudflared-tunnel.age;
+  dns.node.options.TUNNEL = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "Id of the cloudflare tunnel this host runs";
+  };
 
+  flake.dns.land.anish.ts.affogato.SECRETS.cloudflared-tunnel = { };
+
+  flake.modules.nixos.affogato =
+    { config, ... }:
+    {
       services.cloudflared = {
         enable = true;
         tunnels.${tunnelId} = {
           credentialsFile = config.age.secrets.cloudflared-tunnel.path;
           default = "http_status:404";
-          ingress = (lib.mapAttrs' (name: url: lib.nameValuePair "${name}.${meta.domain}" url) tunnel) // {
-            # kanidm serves HTTPS with a self-signed cert, skip origin TLS verification
-            # https://github.com/kanidm/kanidm/discussions/3455
-            "idp.${meta.domain}" = {
-              service = tunnel.idp;
-              originRequest.noTLSVerify = true;
-            };
-          };
+          ingress = lib.listToAttrs (map (node: lib.nameValuePair node.FQDN (ingress node.PROXY)) tunneled);
         };
       };
 

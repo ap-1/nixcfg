@@ -1,42 +1,52 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   meta = config.flake.meta;
+  inherit (config.flake.dns.land.anish) headplane headscale;
 in
 {
+  flake.dns.land.anish.headplane = {
+    HOST = "affogato";
+    PROXY = {
+      port = 3000;
+      tunnel = true;
+    };
+    OIDC = {
+      client = "headplane";
+      display = "Headplane";
+      callback = "/admin/oidc/callback";
+      group = "headplane.admins";
+    };
+    SECRETS =
+      lib.mapAttrs
+        (
+          _: secret:
+          secret
+          // {
+            owner = "headscale";
+            group = "headscale";
+            mode = "0440";
+          }
+        )
+        {
+          headplane-cookie-secret = { };
+          headscale-api-key = { };
+          headplane-oauth2-secret.file = "kanidm-oauth2-headplane";
+        };
+  };
+
   flake.modules.nixos.affogato = { config, ... }: {
-    age.secrets.headplane-cookie-secret = {
-      file = ../../../secrets/headplane-cookie-secret.age;
-      owner = config.services.headscale.user;
-      group = config.services.headscale.group;
-      mode = "0440";
-    };
-
-    age.secrets.headscale-api-key = {
-      file = ../../../secrets/headscale-api-key.age;
-      owner = config.services.headscale.user;
-      group = config.services.headscale.group;
-      mode = "0440";
-    };
-
-    age.secrets.headplane-oauth2-secret = {
-      file = ../../../secrets/kanidm-oauth2-headplane.age;
-      owner = config.services.headscale.user;
-      group = config.services.headscale.group;
-      mode = "0440";
-    };
-
     services.headplane = {
       enable = true;
       settings = {
         server = {
-          base_url = "https://headplane.${meta.domain}";
+          base_url = "https://${headplane.FQDN}";
           cookie_secret_path = config.age.secrets.headplane-cookie-secret.path;
         };
 
         integration.proc.enabled = true;
 
         headscale = {
-          url = "http://127.0.0.1:8080";
+          inherit (headscale.PROXY) url;
           api_key_path = config.age.secrets.headscale-api-key.path;
         };
 

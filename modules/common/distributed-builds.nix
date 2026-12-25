@@ -1,31 +1,7 @@
 { config, lib, ... }:
 let
-  meta = config.flake.meta;
-  hosts = config.flake.hosts;
-
-  builders = {
-    cortado = {
-      sshUser = "anish";
-      systems = [ "aarch64-darwin" ];
-      protocol = "ssh-ng";
-      speedFactor = 2;
-      supportedFeatures = [ "big-parallel" ];
-    };
-
-    mocha = {
-      sshUser = "anish";
-      systems = [ "x86_64-linux" ];
-      protocol = "ssh-ng";
-      speedFactor = 2;
-      supportedFeatures = [
-        "big-parallel"
-        "kvm"
-        "nixos-test"
-      ];
-    };
-  };
-
-  tailnetName = name: "${name}.${meta.tailnetDomain}";
+  inherit (config.dns) hosts;
+  builders = lib.filterAttrs (_: host: host.BUILDER != null) hosts;
 
   builderKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXFfl3cS/7aQSHZY6dv8w8K3qW4ARBNfhQbFMY3eGuh nix-builder";
 
@@ -46,15 +22,12 @@ let
       others = lib.filterAttrs (name: _: name != config.networking.hostName) builders;
     in
     {
-      age.secrets.nixbuild-ssh-key.file = ../../secrets/nixbuild-ssh-key.age;
-      age.secrets.nix-builder-ssh-key.file = ../../secrets/nix-builder-ssh-key.age;
-
       # accept offloaded builds from the other hosts
       users.users = lib.mkMerge (
         lib.mapAttrsToList (
-          name: b:
+          name: host:
           lib.mkIf (name == config.networking.hostName) {
-            ${b.sshUser}.openssh.authorizedKeys.keys = [
+            ${host.BUILDER.sshUser}.openssh.authorizedKeys.keys = [
               ''restrict,command="/run/current-system/sw/bin/nix-daemon --stdio" ${builderKey}''
             ];
           }
@@ -72,12 +45,13 @@ let
         };
         buildMachines =
           lib.mapAttrsToList (
-            name: b:
-            b
+            _: host:
+            host.BUILDER
             // {
-              hostName = tailnetName name;
+              hostName = host.FQDN;
+              systems = [ host.SYSTEM.platform ];
               sshKey = config.age.secrets.nix-builder-ssh-key.path;
-              inherit (hosts.${name}) maxJobs;
+              inherit (host.NIX) maxJobs;
             }
           ) others
           ++ [
@@ -112,6 +86,22 @@ let
     };
 in
 {
+  dns.node.options.BUILDER = lib.mkOption {
+    type = lib.types.nullOr (lib.types.attrsOf lib.types.anything);
+    default = null;
+    description = "nix.buildMachines settings";
+  };
+
+  flake.dns.land.anish.ts.SECRETS =
+    lib.genAttrs
+      [
+        "nixbuild-ssh-key"
+        "nix-builder-ssh-key"
+      ]
+      (_: {
+        hosts = lib.attrNames hosts;
+      });
+
   flake.modules.nixos.common = mkOffload "@wheel";
   flake.modules.darwin.common = mkOffload "@admin";
 }

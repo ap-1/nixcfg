@@ -1,7 +1,14 @@
+{ config, ... }:
+let
+  node = config.flake.dns.land.anish.ts.suwayomi;
+in
 {
-  flake.modules.nixos.mocha = { ... }: {
-    services.webProxy.sites.suwayomi = "reverse_proxy http://127.0.0.1:14567";
+  flake.dns.land.anish.ts.suwayomi = {
+    HOST = "mocha";
+    PROXY.port = 14567;
+  };
 
+  flake.modules.nixos.mocha = { ... }: {
     services.flaresolverr = {
       enable = true;
       openFirewall = true;
@@ -11,7 +18,7 @@
       enable = true;
       settings.server = {
         ip = "127.0.0.1";
-        port = 14567;
+        inherit (node.PROXY) port;
         autoDownloadNewChapters = true;
         excludeEntryWithUnreadChapters = true;
         flareSolverrEnabled = true;

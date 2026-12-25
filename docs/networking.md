@@ -20,4 +20,4 @@ Nodes get certificates for their `ts.anish.land` names through `tailscale cert`.
 
 ## Access
 
-The headscale policy allows traffic between all nodes and auto-approves exit nodes owned by `i@anish.land`. Tailscale SSH is disabled on all hosts in favor of OpenSSH. On servers, SSH listens only on the `tailscale0` interface.
+The headscale policy allows traffic between all nodes and auto-approves exit nodes owned by `i@anish.land`. Tailscale SSH is disabled on all hosts in favor of OpenSSH.

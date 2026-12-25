@@ -6,16 +6,13 @@ This config follows the [dendritic pattern](https://github.com/mightyiam/dendrit
 
 - `common/` and `desktop/` hold feature modules grouped by scope (modules applied to every host, modules applied to graphical hosts, respectively).
 - `hosts/<name>/` holds modules specific to one host.
-- `data/` hold flake-level data registries, read elsewhere via `config.flake.*`.
 - `terranix/` holds the [terranix](https://terranix.org/) configuration for Cloudflare DNS.
 
 ## Composition
 
-`flake.nix` calls `mkFlake` with the treefmt and terranix flake modules plus two that shape the config. `flake-parts.flakeModules.modules` provides the `flake.modules.<class>.<name>` option, and `import-tree ./modules` pulls every module file into that single evaluation. Each file then contributes one part of the flake:
+Modules add themselves to a bundle by defining `flake.modules.<class>.<bundle>`. The bundles are `common`, `desktop`, `linux-desktop`, and one for each host.
 
-- feature modules add themselves to a bundle by defining `flake.modules.{nixos,homeManager,darwin}.<bundle>`. The bundles are `common`, `desktop`, `linux-desktop`, and one for each host.
-- data files set `flake.{meta,hosts,services}`, readable from any module through `config.flake.*`.
-- `hosts/default.nix` builds a `flake.{nixos,darwin}Configurations.<host>` output for each entry in `flake.hosts` from its host bundle, `common`, and `desktop` on graphical hosts.
+Hosts, services, and secrets are declared in `flake.dns`, a tree of domain names.
 
 ## Hosts
 
@@ -26,8 +23,6 @@ This config follows the [dendritic pattern](https://github.com/mightyiam/dendrit
 
 All four join the self-hosted [tailnet](networking.md). Per-host hardware is in [hosts](hosts.md).
 
-affogato imports the [srvos](https://github.com/nix-community/srvos) `server` and `hardware-hetzner-cloud` modules, and mocha, cortado, and macchiato import its `desktop` module. The common bundle adds the `mixins-terminfo` and `mixins-trusted-nix-caches` mixins on all hosts.
-
 ## Exposure
 
 Services are reached one of three ways:
@@ -36,28 +31,16 @@ Services are reached one of three ways:
 - headscale and the PDS resolve directly through Cloudflare DNS to affogato and are served by Caddy, since neither works behind a Cloudflare Tunnel.
 - Tailnet services resolve through the mesh's MagicDNS to their host at `<name>.ts.anish.land` and are served by that host's Caddy under one `*.ts.anish.land` ACME certificate.
 
-Caddy certificates are issued over the Cloudflare DNS-01 challenge, and OIDC-gated services authenticate against [kanidm](https://kanidm.com/). See [services](services.md) for how each is declared.
-
 ## Persistence
 
 affogato's root filesystem is a tmpfs, recreated empty on every boot; only the `/nix` and `/persist` btrfs subvolumes survive. State that must outlive a reboot is restored from `/persist` by the [preservation](https://github.com/nix-community/preservation) module. mocha, cortado, and macchiato use ordinary persistent root filesystems.
-
-## Databases
-
-Applications that need PostgreSQL share one local instance per host, each declaring its database through a shared module that provisions the database and its role. Every database is dumped nightly.
-
-## Binary caches
-
-Every host routes all substitution through [ncro](https://github.com/feel-co/ncro) (shared `ncro` module), a local cache optimizer on localhost forced as the sole substituter. Its upstreams and their signing keys are defined in that module.
 
 ## Inputs
 
 Inputs are pinned with [tack](https://docs.manic.systems/tack/). Each input's `nixpkgs` follows the top-level `nixpkgs` pin. Inputs that publish a binary cache keep their own `nixpkgs` so their cached builds still match.
 
-## Evaluation
-
-Every host replaces the `nix` commands with [iets](https://github.com/numtide/iets), a Rust reimplementation of the Nix evaluator. Anything iets does not implement, including IFD, falls back to Lix.
-
 ## Deploying
 
 Each host is built locally with `nh os switch ~/nixcfg` (aliased to `update`).
+
+Cloudflare DNS records are applied with `nix run .#cloudflare`.

@@ -1,9 +1,5 @@
-{ config, ... }:
-let
-  meta = config.flake.meta;
-in
 {
-  flake.modules.nixos.mocha = { config, pkgs, ... }: {
+  flake.modules.nixos.mocha = { pkgs, ... }: {
     # TODO: not in linux-firmware yet (https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/946)
     hardware.firmware = [
       (pkgs.runCommandLocal "mt7927-bt-firmware" { } ''
@@ -13,15 +9,6 @@ in
     ];
 
     networking.wireless.iwd.settings.DriverQuirks.PowerSaveDisable = "mt7925e";
-
-    age.secrets.cloudflare-dns.file = ../../../secrets/cloudflare-dns.age;
-
-    services.webProxy = {
-      domain = meta.tailnetDomain;
-      wildcard = true;
-      tailnetOnly = true;
-      tokenFile = config.age.secrets.cloudflare-dns.path;
-    };
 
     # mDNS discovery
     services.avahi = {

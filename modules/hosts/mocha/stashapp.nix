@@ -1,23 +1,25 @@
+{ config, lib, ... }:
+let
+  node = config.flake.dns.land.anish.ts.stash;
+in
 {
+  flake.dns.land.anish.ts.stash = {
+    HOST = "mocha";
+    PROXY.port = 19999;
+    SECRETS =
+      lib.genAttrs
+        [
+          "stash-jwt"
+          "stash-session"
+          "stash-password"
+        ]
+        (_: {
+          owner = "stash";
+          group = "stash";
+        });
+  };
+
   flake.modules.nixos.mocha = { config, ... }: {
-    age.secrets.stash-jwt = {
-      file = ../../../secrets/stash-jwt.age;
-      owner = "stash";
-      group = "stash";
-    };
-    age.secrets.stash-session = {
-      file = ../../../secrets/stash-session.age;
-      owner = "stash";
-      group = "stash";
-    };
-    age.secrets.stash-password = {
-      file = ../../../secrets/stash-password.age;
-      owner = "stash";
-      group = "stash";
-    };
-
-    services.webProxy.sites.stash = "reverse_proxy http://127.0.0.1:19999";
-
     services.stash = {
       enable = true;
       mutableSettings = false;
@@ -27,7 +29,7 @@
       sessionStoreKeyFile = config.age.secrets.stash-session.path;
       settings = {
         host = "127.0.0.1";
-        port = 19999;
+        inherit (node.PROXY) port;
         stash = [
           { path = "/media/stash"; }
         ];

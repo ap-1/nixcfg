@@ -5,23 +5,40 @@
 }:
 let
   meta = config.flake.meta;
+  node = config.flake.dns.land.anish.ts.litellm;
 in
 {
+  flake.dns.land.anish.ts.litellm = {
+    HOST = "mocha";
+    PROXY = {
+      port = 4000;
+      redirects."/" = "/ui/";
+    };
+    OIDC = {
+      client = "litellm";
+      display = "LiteLLM";
+      callback = "/sso/callback";
+      extra.claimMaps.litellm_role = {
+        joinType = "csv";
+        valuesByGroup."litellm.access" = [ "proxy_admin" ];
+      };
+    };
+    SECRETS.litellm-env = { };
+  };
+
   flake.modules.nixos.mocha = { config, ... }: {
     imports = [ inputs.llm-pkgs.nixosModules.litellm ];
-
-    age.secrets.litellm-env.file = ../../../secrets/litellm-env.age;
 
     services.postgresApps.litellm.service = "litellm";
 
     services.litellm = {
       enable = true;
       host = "127.0.0.1";
-      port = 4000;
+      inherit (node.PROXY) port;
       environmentFile = config.age.secrets.litellm-env.path;
       environment = {
         DATABASE_URL = config.services.postgresApps.litellm.url;
-        PROXY_BASE_URL = "https://litellm.${meta.tailnetDomain}";
+        PROXY_BASE_URL = "https://${node.FQDN}";
         GENERIC_CLIENT_ID = "litellm";
         GENERIC_AUTHORIZATION_ENDPOINT = "${meta.idpUrl}/ui/oauth2";
         GENERIC_TOKEN_ENDPOINT = "${meta.idpUrl}/oauth2/token";
@@ -35,10 +52,5 @@ in
         AUTO_REDIRECT_UI_LOGIN_TO_SSO = "true";
       };
     };
-
-    services.webProxy.sites.litellm = ''
-      redir / /ui/
-      reverse_proxy http://127.0.0.1:4000
-    '';
   };
 }

@@ -1,49 +1,64 @@
 { config, lib, ... }:
 let
   meta = config.flake.meta;
-  hosts = config.flake.hosts;
+
+  hostKeys = [
+    {
+      type = "ed25519";
+      path = "/etc/ssh/ssh_host_ed25519_key";
+    }
+    {
+      type = "mldsa44-ed25519";
+      path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+    }
+  ];
 
   knownHosts = lib.concatMapAttrs (
     name: host:
     let
       hostNames = [
         name
-        "${name}.${meta.tailnetDomain}"
-        host.tailnet.ipv4
-        host.tailnet.ipv6
+        host.FQDN
       ]
-      ++ lib.optional (host ? publicIpv4) host.publicIpv4
-      ++ lib.optional (host ? publicIpv6) host.publicIpv6;
+      ++ lib.filter (address: address != null) [
+        host.A
+        host.AAAA
+        host.PUBLIC.A
+        host.PUBLIC.AAAA
+      ];
     in
     {
       ${name} = {
         inherit hostNames;
-        publicKey = host.sshKey;
+        publicKey = host.SSH.key;
       };
     }
-    // lib.optionalAttrs (host ? mldsaHostKeyFile) {
+    // lib.optionalAttrs (host.SSH.mldsaKeyFile != null) {
       "${name}-mldsa44-ed25519" = {
         inherit hostNames;
-        publicKeyFile = host.mldsaHostKeyFile;
+        publicKeyFile = host.SSH.mldsaKeyFile;
       };
     }
-  ) hosts;
+  ) config.dns.hosts;
 in
 {
+  dns.node.options.SSH = {
+    key = lib.mkOption {
+      type = lib.types.str;
+      description = "Ed25519 host key";
+    };
+    mldsaKeyFile = lib.mkOption {
+      type = lib.types.nullOr lib.types.path;
+      default = null;
+      description = "Post-quantum host key";
+    };
+  };
+
   flake.modules.nixos.common = {
     services.openssh = {
       enable = true;
       settings.PermitRootLogin = "no";
-      hostKeys = [
-        {
-          type = "ed25519";
-          path = "/etc/ssh/ssh_host_ed25519_key";
-        }
-        {
-          type = "mldsa44-ed25519";
-          path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
-        }
-      ];
+      inherit hostKeys;
     };
     programs.ssh.knownHosts = knownHosts;
   };

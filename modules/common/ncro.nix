@@ -1,6 +1,6 @@
-{ config, inputs, ... }:
+{ inputs, ... }:
 let
-  port = config.flake.ports.ncro;
+  port = 5050; # Default 5000 taken by AirPlay Receiver on macOS
 
   # iets rejects these in nix.conf
   daemonConfig = ''

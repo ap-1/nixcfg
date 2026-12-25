@@ -1,6 +1,6 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
-  hosts = config.flake.hosts;
+  inherit (config.dns) hosts;
 
   settings = relays: cacheDir: {
     listen_addresses = [
@@ -48,11 +48,16 @@ let
   };
 in
 {
+  dns.node.options.DNSCRYPT.relays = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    description = "Anonymizing relays";
+  };
+
   flake.modules.nixos.common = { config, ... }: {
     services.dnscrypt-proxy = {
       enable = true;
       upstreamDefaults = false;
-      settings = settings hosts.${config.networking.hostName}.dnsRelays "/var/cache/dnscrypt-proxy";
+      settings = settings hosts.${config.networking.hostName}.DNSCRYPT.relays "/var/cache/dnscrypt-proxy";
     };
 
     # tailscale routes its domain through resolved
@@ -70,7 +75,7 @@ in
     services.dnscrypt-proxy = {
       enable = true;
       settings =
-        settings hosts.${config.networking.hostName}.dnsRelays config.users.users._dnscrypt-proxy.home
+        settings hosts.${config.networking.hostName}.DNSCRYPT.relays config.users.users._dnscrypt-proxy.home
         // {
           # binds port 53 as root, then drops to the service user
           user_name = "_dnscrypt-proxy";

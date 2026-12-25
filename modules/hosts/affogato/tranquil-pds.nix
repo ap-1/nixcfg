@@ -1,13 +1,22 @@
 { config, ... }:
 let
   meta = config.flake.meta;
-
-  hostname = "pds.${meta.domain}";
+  node = config.flake.dns.land.anish.pds;
 in
 {
-  flake.modules.nixos.affogato = { config, ... }: {
-    age.secrets.tranquil-pds-env.file = ../../../secrets/tranquil-pds-env.age;
+  flake.dns.land.anish.pds = {
+    HOST = "affogato";
+    # firehose websockets and large blobs don't work through a tunnel
+    PROXY.port = 3002;
+    OIDC = {
+      client = "pds";
+      display = "Tranquil PDS";
+      callback = "/oauth/sso/callback";
+    };
+    SECRETS.tranquil-pds-env = { };
+  };
 
+  flake.modules.nixos.affogato = { config, ... }: {
     services.tranquil-pds = {
       enable = true;
       database.createLocally = true;
@@ -17,9 +26,9 @@ in
 
       settings = {
         server = {
-          inherit hostname;
+          hostname = node.FQDN;
           host = "127.0.0.1";
-          port = 3002;
+          inherit (node.PROXY) port;
           contact_email = meta.email;
 
           user_handle_domains = [ meta.domain ];

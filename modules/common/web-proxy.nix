@@ -1,81 +1,126 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
+  inherit (lib) mkOption types;
   meta = config.flake.meta;
+
+  check =
+    node:
+    lib.throwIf (node.HOST == null) "${node.FQDN} has a PROXY but no HOST" (
+      lib.throwIf (
+        node.PROXY.tunnel && config.dns.hosts.${node.HOST}.TUNNEL == null
+      ) "${node.FQDN} is tunneled but ${node.HOST} has no TUNNEL" true
+    );
+
+  sites = lib.filter (node: node.PROXY != null && check node && !node.PROXY.tunnel) config.dns.nodes;
+
+  backend =
+    { url, scheme, ... }:
+    if scheme == "https" then
+      ''
+        reverse_proxy ${url} {
+          transport http {
+            tls_insecure_skip_verify
+          }
+        }''
+    else
+      "reverse_proxy ${url}";
+
+  siteBlock =
+    { PROXY, ... }:
+    lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (from: to: "redir ${from} ${to}") PROXY.redirects ++ [ (backend PROXY) ]
+    );
 in
 {
+  dns.node.options.PROXY = mkOption {
+    default = null;
+    description = "Local http service at this name";
+    type = types.nullOr (
+      types.submodule (
+        { config, ... }:
+        {
+          options = {
+            port = mkOption {
+              type = types.port;
+              description = "Loopback port of the service";
+            };
+            scheme = mkOption {
+              type = types.enum [
+                "http"
+                "https"
+              ];
+              default = "http";
+              description = "Scheme of the service";
+            };
+            redirects = mkOption {
+              type = types.attrsOf types.str;
+              default = { };
+              description = "Redirect targets keyed by path";
+            };
+            tunnel = mkOption {
+              type = types.bool;
+              default = false;
+              description = "Expose through cloudflare tunnel instead of caddy";
+            };
+            url = mkOption {
+              type = types.str;
+              readOnly = true;
+              default = "${config.scheme}://127.0.0.1:${toString config.port}";
+              description = "Local url of the service";
+            };
+          };
+        }
+      )
+    );
+  };
+
+  flake.dns.land.anish.SECRETS.cloudflare-dns.hosts = lib.unique (map (node: node.HOST) sites);
+
   flake.modules.nixos.common =
-    {
-      config,
-      lib,
-      ...
-    }:
+    { config, ... }:
     let
-      cfg = config.services.webProxy;
+      hostSites = lib.filter (node: node.HOST == config.networking.hostName) sites;
+      tailnet = lib.filter (node: node.TAILNET) hostSites;
+      public = lib.filter (node: !node.TAILNET) hostSites;
     in
-    {
-      options.services.webProxy = {
-        domain = lib.mkOption {
-          type = lib.types.str;
-          description = "base domain; each site is served at <name>.<domain>";
+    lib.mkIf (hostSites != [ ]) {
+      security.acme = {
+        acceptTerms = true;
+        defaults = {
+          email = meta.email;
+          dnsProvider = "cloudflare";
+          dnsResolver = "1.1.1.1:53";
+          credentialFiles.CLOUDFLARE_DNS_API_TOKEN_FILE = config.age.secrets.cloudflare-dns.path;
         };
-        wildcard = lib.mkOption {
-          type = lib.types.bool;
-          default = false;
-          description = "use one *.<domain> cert instead of a cert per site";
-        };
-        tailnetOnly = lib.mkOption {
-          type = lib.types.bool;
-          default = false;
-          description = "expose 443 only on tailscale0 rather than publicly";
-        };
-        tokenFile = lib.mkOption {
-          type = lib.types.path;
-          description = "cloudflare api token for dns-01";
-        };
-        sites = lib.mkOption {
-          type = lib.types.attrsOf lib.types.lines;
-          default = { };
-          description = "map of <name> to its caddy site block";
-        };
+        certs =
+          lib.listToAttrs (map (node: lib.nameValuePair node.FQDN { }) public)
+          // lib.optionalAttrs (tailnet != [ ]) {
+            ${meta.tailnetDomain}.domain = "*.${meta.tailnetDomain}";
+          };
       };
 
-      config = lib.mkIf (cfg.sites != { }) {
-        security.acme = {
-          acceptTerms = true;
-          defaults = {
-            email = meta.email;
-            dnsProvider = "cloudflare";
-            dnsResolver = "1.1.1.1:53";
-            credentialFiles.CLOUDFLARE_DNS_API_TOKEN_FILE = cfg.tokenFile;
-          };
-          certs =
-            if cfg.wildcard then
-              { "${cfg.domain}".domain = "*.${cfg.domain}"; }
-            else
-              lib.mapAttrs' (name: _: lib.nameValuePair "${name}.${cfg.domain}" { }) cfg.sites;
-        };
-
-        services.caddy = {
-          enable = true;
-          virtualHosts = lib.mapAttrs' (
-            name: site:
-            lib.nameValuePair "${name}.${cfg.domain}" {
-              useACMEHost = if cfg.wildcard then cfg.domain else "${name}.${cfg.domain}";
+      services.caddy = {
+        enable = true;
+        virtualHosts = lib.listToAttrs (
+          map (
+            node:
+            lib.nameValuePair node.FQDN {
+              useACMEHost = if node.TAILNET then meta.tailnetDomain else node.FQDN;
               extraConfig = ''
                 tls {
                   protocols tls1.3
                 }
-                ${site}
+                ${siteBlock node}
               '';
             }
-          ) cfg.sites;
-        };
-
-        networking.firewall.allowedTCPPorts = lib.mkIf (!cfg.tailnetOnly) [
-          80
-          443
-        ];
-        networking.firewall.interfaces.tailscale0.allowedTCPPorts = lib.mkIf cfg.tailnetOnly [ 443 ];
+          ) hostSites
+        );
       };
+
+      networking.firewall.allowedTCPPorts = lib.mkIf (public != [ ]) [
+        80
+        443
+      ];
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = lib.mkIf (tailnet != [ ]) [ 443 ];
     };
 }

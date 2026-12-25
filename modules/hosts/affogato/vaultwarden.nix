@@ -1,23 +1,36 @@
 { config, ... }:
 let
   meta = config.flake.meta;
+  node = config.flake.dns.land.anish.vault;
 in
 {
-  flake.modules.nixos.affogato = { config, ... }: {
-    age.secrets.vaultwarden = {
-      file = ../../../secrets/vaultwarden.age;
+  flake.dns.land.anish.vault = {
+    HOST = "affogato";
+    PROXY = {
+      port = 8222;
+      tunnel = true;
+    };
+    OIDC = {
+      client = "vaultwarden";
+      display = "Vaultwarden";
+      callback = "/identity/connect/oidc-signin";
+      extra.enableLegacyCrypto = true;
+    };
+    SECRETS.vaultwarden = {
       owner = "vaultwarden";
       group = "vaultwarden";
       mode = "0440";
     };
+  };
 
+  flake.modules.nixos.affogato = { config, ... }: {
     services.vaultwarden = {
       enable = true;
       environmentFile = config.age.secrets.vaultwarden.path;
       config = {
-        DOMAIN = "https://vault.${meta.domain}";
+        DOMAIN = "https://${node.FQDN}";
         ROCKET_ADDRESS = "127.0.0.1";
-        ROCKET_PORT = 8222;
+        ROCKET_PORT = node.PROXY.port;
         SIGNUPS_ALLOWED = false;
 
         SSO_ENABLED = true;

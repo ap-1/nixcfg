@@ -1,8 +1,16 @@
 { config, ... }:
 let
-  meta = config.flake.meta;
+  node = config.flake.dns.land.anish.ts.sunshine;
 in
 {
+  flake.dns.land.anish.ts.sunshine = {
+    HOST = "mocha";
+    PROXY = {
+      port = 47990;
+      scheme = "https";
+    };
+  };
+
   flake.modules.nixos.mocha = { pkgs, ... }: {
     services.sunshine = {
       enable = true;
@@ -10,16 +18,8 @@ in
       capSysAdmin = true; # Wayland/Hyprland screen capture
       openFirewall = true;
       settings.key_rightalt_to_key_win = "enabled";
-      settings.csrf_allowed_origins = "https://sunshine.${meta.tailnetDomain}";
+      settings.csrf_allowed_origins = "https://${node.FQDN}";
     };
-
-    services.webProxy.sites.sunshine = ''
-      reverse_proxy https://127.0.0.1:47990 {
-        transport http {
-          tls_insecure_skip_verify
-        }
-      }
-    '';
 
     # Input configuration
     hardware.uinput.enable = true;

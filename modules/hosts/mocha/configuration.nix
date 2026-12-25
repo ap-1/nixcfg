@@ -1,5 +1,39 @@
 { config, inputs, ... }:
 {
+  flake.dns.land.anish.ts.mocha = {
+    SYSTEM = {
+      platform = "x86_64-linux";
+      desktop = true;
+    };
+    A = "100.64.0.10";
+    AAAA = "fd7a:115c:a1e0::a";
+    SSH = {
+      key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFBu43o7nsVIt9KB1hpc+vCEY1CkROhQ01ZulhwtEs2j root@ap-1";
+      mldsaKeyFile = ../../data/host-keys/mocha.mldsa44-ed25519.pub;
+    };
+    NIX = {
+      maxJobs = 8;
+      cores = 8;
+      ietsWorkers = 12;
+    };
+    BUILDER = {
+      sshUser = "anish";
+      protocol = "ssh-ng";
+      speedFactor = 2;
+      supportedFeatures = [
+        "big-parallel"
+        "kvm"
+        "nixos-test"
+      ];
+    };
+    DNSCRYPT.relays = [
+      "anon-cs-dc"
+      "dnscry.pt-anon-chicago-ipv4"
+      "anon-cs-il"
+      "dnscry.pt-anon-atlanta-ipv4"
+    ];
+  };
+
   flake.modules.nixos.mocha = { pkgs, ... }: {
     # Use the systemd-boot EFI boot loader
     boot.loader.systemd-boot.enable = true;

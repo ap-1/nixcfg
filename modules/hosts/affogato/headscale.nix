@@ -6,54 +6,49 @@
 }:
 let
   meta = config.flake.meta;
-  hosts = config.flake.hosts;
-
-  # site name -> host
-  tailnetAliases = lib.concatMapAttrs (
-    hostName: host:
-    let
-      proxy = host.config.services.webProxy;
-    in
-    lib.optionalAttrs proxy.tailnetOnly (lib.mapAttrs (_: _: hostName) proxy.sites)
-  ) config.flake.nixosConfigurations;
+  inherit (config.dns) hosts;
+  node = config.flake.dns.land.anish.headscale;
+  tailnetNodes = lib.filter (node: node.PROXY != null && node.TAILNET) config.dns.nodes;
 in
 {
+  flake.dns.land.anish.headscale = {
+    HOST = "affogato";
+    # cloudflared doesn't support tailscale's upgrade headers
+    PROXY.port = 8080;
+    OIDC = {
+      client = "headscale";
+      display = "Headscale";
+      callback = "/oidc/callback";
+    };
+    SECRETS.headscale-oidc.file = "kanidm-oauth2-headscale";
+  };
+
   flake.modules.nixos.affogato = { config, ... }: {
     imports = [ inputs.headscale.nixosModules.default ];
-
-    age.secrets.headscale-oidc.file = ../../../secrets/kanidm-oauth2-headscale.age;
-    age.secrets.cloudflare-dns.file = ../../../secrets/cloudflare-dns.age;
 
     services.headscale = {
       enable = true;
       settings = {
-        server_url = "https://headscale.${meta.domain}";
-        listen_addr = "127.0.0.1:8080";
+        server_url = "https://${node.FQDN}";
+        listen_addr = "127.0.0.1:${toString node.PROXY.port}";
 
         dns = {
           magic_dns = true;
           base_domain = meta.tailnetDomain;
           override_local_dns = false;
-          extra_records = lib.concatLists (
-            lib.mapAttrsToList (
-              name: hostName:
-              let
-                host = hosts.${hostName};
-              in
+          extra_records = lib.concatMap (
+            node:
+            map
+              (type: {
+                name = node.FQDN;
+                inherit type;
+                value = hosts.${node.HOST}.${type};
+              })
               [
-                {
-                  name = "${name}.${meta.tailnetDomain}";
-                  type = "A";
-                  value = host.tailnet.ipv4;
-                }
-                {
-                  name = "${name}.${meta.tailnetDomain}";
-                  type = "AAAA";
-                  value = host.tailnet.ipv6;
-                }
+                "A"
+                "AAAA"
               ]
-            ) tailnetAliases
-          );
+          ) tailnetNodes;
 
           certificates = {
             enabled = true;

@@ -1,26 +1,29 @@
 { config, lib, ... }:
 let
   meta = config.flake.meta;
-  services = config.flake.services;
-  affogato = config.flake.hosts.affogato;
+  inherit (config.dns) hosts;
+  proxies = lib.filter (node: node.PROXY != null && !node.TAILNET) config.dns.nodes;
 
   accountId = "1aeefdcd08c221dbe83c20913cc21c50";
   zoneId = "b2fed9e9f7207a1067f88360e4011ed9";
 
-  # <name>.anish.land record for each service
+  # <name>.anish.land record for each node
   records =
-    names: attrs:
+    nodes: value: attrs:
     {
-      for_each = lib.genAttrs names lib.id;
+      for_each = lib.listToAttrs (map (node: lib.nameValuePair (label node) (value node)) nodes);
       zone_id = zoneId;
       name = "\${each.key}.${meta.domain}";
     }
     // attrs;
 
-  public = lib.attrNames services.public;
-  tunnel = lib.attrNames services.tunnel;
+  label = node: lib.removeSuffix ".${meta.domain}" node.FQDN;
+  public = lib.groupBy (node: node.HOST) (lib.filter (node: !node.PROXY.tunnel) proxies);
+  tunneled = lib.filter (node: node.PROXY.tunnel) proxies;
 in
 {
+  flake.dns.land.anish.SECRETS.opentofu.hosts = [ ];
+
   perSystem =
     { pkgs, ... }:
     {
@@ -79,28 +82,30 @@ in
 
             provider.cloudflare.api_token = "\${var.cloudflare_api_token}";
 
-            resource.cloudflare_dns_record = {
-              affogato_a = records public {
-                type = "A";
-                content = affogato.publicIpv4;
-                ttl = 300;
-                proxied = false;
-              };
+            resource.cloudflare_dns_record =
+              lib.concatMapAttrs (name: nodes: {
+                "${name}_a" = records nodes label {
+                  type = "A";
+                  content = hosts.${name}.PUBLIC.A;
+                  ttl = 300;
+                  proxied = false;
+                };
 
-              affogato_aaaa = records public {
-                type = "AAAA";
-                content = affogato.publicIpv6;
-                ttl = 300;
-                proxied = false;
+                "${name}_aaaa" = records nodes label {
+                  type = "AAAA";
+                  content = hosts.${name}.PUBLIC.AAAA;
+                  ttl = 300;
+                  proxied = false;
+                };
+              }) public
+              // {
+                tunnel_cname = records tunneled (node: hosts.${node.HOST}.TUNNEL) {
+                  type = "CNAME";
+                  content = "\${each.value}.cfargotunnel.com";
+                  ttl = 1;
+                  proxied = true;
+                };
               };
-
-              tunnel_cname = records tunnel {
-                type = "CNAME";
-                content = "${affogato.cloudflareTunnel}.cfargotunnel.com";
-                ttl = 1;
-                proxied = true;
-              };
-            };
 
             resource.cloudflare_zone_setting = {
               always_use_https = {

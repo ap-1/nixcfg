@@ -1,12 +1,27 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
-  hosts = config.flake.hosts;
+  inherit (config.dns) hosts;
 in
 {
+  dns.node.options.NIX = {
+    maxJobs = lib.mkOption {
+      type = lib.types.int;
+      description = "Builds to run at once";
+    };
+    cores = lib.mkOption {
+      type = lib.types.int;
+      description = "Cores per build";
+    };
+    ietsWorkers = lib.mkOption {
+      type = lib.types.int;
+      description = "Evaluation workers";
+    };
+  };
+
   flake.modules.nixos.common =
     { config, ... }:
     let
-      host = hosts.${config.networking.hostName};
+      host = hosts.${config.networking.hostName}.NIX;
     in
     {
       nix.settings = {
@@ -27,7 +42,7 @@ in
   flake.modules.darwin.common =
     { config, pkgs, ... }:
     let
-      host = hosts.${config.networking.hostName};
+      host = hosts.${config.networking.hostName}.NIX;
     in
     {
       nix.package = pkgs.lixPackageSets.lix_2_96.lix;
