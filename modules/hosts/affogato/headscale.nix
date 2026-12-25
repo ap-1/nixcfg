@@ -7,7 +7,15 @@
 let
   meta = config.flake.meta;
   hosts = config.flake.hosts;
-  tailnetAliases = config.flake.services.tailnet;
+
+  # site name -> host
+  tailnetAliases = lib.concatMapAttrs (
+    hostName: host:
+    let
+      proxy = host.config.services.webProxy;
+    in
+    lib.optionalAttrs proxy.tailnetOnly (lib.mapAttrs (_: _: hostName) proxy.sites)
+  ) config.flake.nixosConfigurations;
 in
 {
   flake.modules.nixos.affogato = { config, ... }: {

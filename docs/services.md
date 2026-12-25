@@ -1,16 +1,15 @@
 # Services
 
-All three exposure surfaces come from the `flake.services` registry:
+Public and tunnel services come from the `flake.services` registry:
 
 ```nix
 flake.services = {
   public.headscale = "reverse_proxy http://127.0.0.1:8080";  # caddy site block
   tunnel.vault = "http://127.0.0.1:8222";                    # cloudflared ingress url
-  tailnet.pdf = "mocha";                                     # alias -> host
 };
 ```
 
-A `services.public` entry maps a name to the Caddy site block that fronts it, served at `<name>.anish.land` with a per-name ACME certificate and direct `A`/`AAAA` DNS records. A `services.tunnel` entry maps a name to the localhost URL that cloudflared proxies to, served at `<name>.anish.land` through a Cloudflare Tunnel with `CNAME` DNS records. A `services.tailnet` entry maps a name to the host that serves it, and the name becomes a headscale DNS record at `<name>.ts.anish.land`.
+A `services.public` entry maps a name to the Caddy site block that fronts it, served at `<name>.anish.land` with a per-name ACME certificate and direct `A`/`AAAA` DNS records. A `services.tunnel` entry maps a name to the localhost URL that cloudflared proxies to, served at `<name>.anish.land` through a Cloudflare Tunnel with `CNAME` DNS records.
 
 The Cloudflare records for `public` and `tunnel` entries come from the `cloudflare` terranix configuration, applied with `nix run .#cloudflare`.
 
@@ -42,7 +41,7 @@ A stateful service additionally has its state directory in affogato's [preservat
 
 ## Tailnet service
 
-A tailnet service is served by its host's own Caddy at `<name>.ts.anish.land` and is reachable only over the mesh. Its module binds the app to a loopback port and registers the Caddy site block that proxies to it, so the wildcard certificate covers it without further configuration. The `services.tailnet.<name> = "<host>"` entry names the host that serves it, which generates the matching MagicDNS record.
+A tailnet service is served by its host's own Caddy at `<name>.ts.anish.land` and is reachable only over the mesh. Its module binds the app to a loopback port and registers the Caddy site block that proxies to it, so the wildcard certificate covers it without further configuration. headscale's MagicDNS record for the name is generated from the same site block.
 
 ## OIDC
 

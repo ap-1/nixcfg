@@ -14,7 +14,7 @@ sudo tailscale up --login-server=https://headscale.anish.land
 
 Every host resolves through dnscrypt-proxy, which sends lookups to Quad9 through anonymized DNSCrypt relays picked per host by latency.
 
-MagicDNS uses `base_domain = ts.anish.land`, so nodes resolve as `<host>.ts.anish.land`. Service aliases that aren't nodes are headscale `extra_records` generated from `flake.services.tailnet`.
+MagicDNS uses `base_domain = ts.anish.land`, so nodes resolve as `<host>.ts.anish.land`. Service aliases that aren't nodes are headscale `extra_records` generated from the sites each host proxies on the tailnet.
 
 Nodes get certificates for their `ts.anish.land` names through `tailscale cert`. headscale answers the DNS-01 challenge in the `anish.land` Cloudflare zone.
 

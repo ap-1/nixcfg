@@ -18,17 +18,5 @@
       headplane = "http://127.0.0.1:3000";
       vault = "http://127.0.0.1:8222";
     };
-
-    # headscale dns alias <name>.<tailnetDomain> -> the named host
-    tailnet = {
-      immich = "mocha";
-      stash = "mocha";
-      suwayomi = "mocha";
-      pdf = "mocha";
-      chat = "mocha";
-      litellm = "mocha";
-      fans = "mocha";
-      sunshine = "mocha";
-    };
   };
 }

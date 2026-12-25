@@ -36,7 +36,7 @@ Services are reached one of three ways:
 - headscale and the PDS resolve directly through Cloudflare DNS to affogato and are served by Caddy, since neither works behind a Cloudflare Tunnel.
 - Tailnet services resolve through the mesh's MagicDNS to their host at `<name>.ts.anish.land` and are served by that host's Caddy under one `*.ts.anish.land` ACME certificate.
 
-Caddy certificates are issued over the Cloudflare DNS-01 challenge, and OIDC-gated services authenticate against [kanidm](https://kanidm.com/). See [services](services.md) for the registry that drives all three.
+Caddy certificates are issued over the Cloudflare DNS-01 challenge, and OIDC-gated services authenticate against [kanidm](https://kanidm.com/). See [services](services.md) for how each is declared.
 
 ## Persistence
 
