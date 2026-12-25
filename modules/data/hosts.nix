@@ -1,6 +1,8 @@
 {
   flake.hosts = {
     cortado = {
+      system = "aarch64-darwin";
+      desktop = true;
       sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN58RgxMAtPo7du0WeUKvhSx05rcBHqSHI9M0txrvsV8";
       maxJobs = 6;
       cores = 4;
@@ -17,6 +19,8 @@
       };
     };
     macchiato = {
+      system = "aarch64-linux";
+      desktop = true;
       sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOYheUYlQZYREPgEKC/LEhgDLgzO0axxm5vTrzIBGIKg root@macchiato";
       maxJobs = 6;
       cores = 4;
@@ -33,6 +37,8 @@
       };
     };
     mocha = {
+      system = "x86_64-linux";
+      desktop = true;
       sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFBu43o7nsVIt9KB1hpc+vCEY1CkROhQ01ZulhwtEs2j root@ap-1";
       mldsaHostKeyFile = ./host-keys/mocha.mldsa44-ed25519.pub;
       maxJobs = 8;
@@ -50,6 +56,8 @@
       };
     };
     affogato = {
+      system = "x86_64-linux";
+      desktop = false;
       sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKJuVngSRaPAgi3U7p3QQkItSHEga9Dh4kmzFdeEMhWz root@affogato";
       mldsaHostKeyFile = ./host-keys/affogato.mldsa44-ed25519.pub;
       maxJobs = 1;

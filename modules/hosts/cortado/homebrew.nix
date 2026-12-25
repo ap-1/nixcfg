@@ -1,5 +1,8 @@
+{ inputs, ... }:
 {
   flake.modules.darwin.cortado = {
+    imports = [ inputs.nix-homebrew.darwinModules.nix-homebrew ];
+
     system.primaryUser = "anish";
 
     nix-homebrew = {

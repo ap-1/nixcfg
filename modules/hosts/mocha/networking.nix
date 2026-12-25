@@ -4,8 +4,6 @@ let
 in
 {
   flake.modules.nixos.mocha = { config, pkgs, ... }: {
-    networking.hostName = "mocha";
-
     # TODO: not in linux-firmware yet (https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/946)
     hardware.firmware = [
       (pkgs.runCommandLocal "mt7927-bt-firmware" { } ''

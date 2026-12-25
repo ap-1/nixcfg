@@ -1,11 +1,7 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.desktop =
-    {
-      lib,
-      pkgs,
-      inputs,
-      ...
-    }:
+    { lib, pkgs, ... }:
     let
       available = lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.discord-canary;
     in

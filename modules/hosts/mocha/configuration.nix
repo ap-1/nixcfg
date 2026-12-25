@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 {
   flake.modules.nixos.mocha = { pkgs, ... }: {
     # Use the systemd-boot EFI boot loader
@@ -41,5 +41,10 @@
     };
 
     system.stateVersion = "25.05";
+
+    home-manager.users.anish = {
+      imports = [ config.flake.modules.homeManager.mocha ];
+      home.stateVersion = "25.05";
+    };
   };
 }

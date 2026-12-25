@@ -1,12 +1,15 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   hosts = config.flake.hosts;
 in
 {
   flake.modules.nixos.affogato = {
-    age.identityPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
+    imports = with inputs.srvos.nixosModules; [
+      server
+      hardware-hetzner-cloud
+    ];
 
-    networking.hostName = "affogato";
+    age.identityPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
 
     services.cloud-init.enable = false;
 
@@ -29,5 +32,6 @@ in
     };
 
     system.stateVersion = "26.11";
+    home-manager.users.anish.home.stateVersion = "26.11";
   };
 }

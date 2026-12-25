@@ -5,7 +5,7 @@ This config follows the [dendritic pattern](https://github.com/mightyiam/dendrit
 ## Layout
 
 - `common/` and `desktop/` hold feature modules grouped by scope (modules applied to every host, modules applied to graphical hosts, respectively).
-- `hosts/<name>/` holds the modules specific to one host, plus that host's `system.nix`.
+- `hosts/<name>/` holds modules specific to one host.
 - `data/` hold flake-level data registries, read elsewhere via `config.flake.*`.
 - `terranix/` holds the [terranix](https://terranix.org/) configuration for Cloudflare DNS.
 
@@ -15,7 +15,7 @@ This config follows the [dendritic pattern](https://github.com/mightyiam/dendrit
 
 - feature modules add themselves to a bundle by defining `flake.modules.{nixos,homeManager,darwin}.<bundle>`. The bundles are `common`, `desktop`, `linux-desktop`, and one for each host.
 - data files set `flake.{meta,hosts,services}`, readable from any module through `config.flake.*`.
-- a host's `system.nix` calls `nixosSystem` or `darwinSystem` to build its `flake.{nixos,darwin}Configurations.<host>` output from the bundles it needs (its host bundle, `common`, and `desktop` on graphical hosts) plus flake inputs such as agenix and home-manager.
+- `hosts/default.nix` builds a `flake.{nixos,darwin}Configurations.<host>` output for each entry in `flake.hosts` from its host bundle, `common`, and `desktop` on graphical hosts.
 
 ## Hosts
 

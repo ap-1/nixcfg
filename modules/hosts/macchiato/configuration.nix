@@ -1,6 +1,7 @@
+{ inputs, ... }:
 {
   flake.modules.nixos.macchiato = {
-    networking.hostName = "macchiato";
+    imports = [ inputs.nixos-apple-silicon.nixosModules.apple-silicon-support ];
 
     hardware.asahi = {
       enable = true;
@@ -20,5 +21,6 @@
     services.logind.settings.Login.HandleLidSwitch = "suspend";
 
     system.stateVersion = "26.05";
+    home-manager.users.anish.home.stateVersion = "26.05";
   };
 }

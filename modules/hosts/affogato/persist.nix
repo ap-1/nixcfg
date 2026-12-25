@@ -1,5 +1,8 @@
+{ inputs, ... }:
 {
   flake.modules.nixos.affogato = {
+    imports = [ inputs.preservation.nixosModules.preservation ];
+
     preservation = {
       enable = true;
       preserveAt."/persist" = {
