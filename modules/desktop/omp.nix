@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.omp =
+  flake.modules.homeManager.desktop =
     { lib, pkgs, ... }:
     {
       imports = [ inputs.oh-my-pi.homeManagerModules.default ];
@@ -29,7 +29,7 @@
       };
     };
 
-  flake.modules.nixos.omp = {
+  flake.modules.nixos.desktop = {
     services.gnome.at-spi2-core.enable = true; # accessibility bus for computer use AX
   };
 }

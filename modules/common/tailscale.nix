@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.tailscale =
+  flake.modules.nixos.common =
     { pkgs, ... }:
     {
       services.tailscale = {
@@ -35,7 +35,7 @@
       ];
     };
 
-  flake.modules.darwin.tailscale =
+  flake.modules.darwin.common =
     { pkgs, ... }:
     let
       package = pkgs.tailscale.overrideAttrs (old: {

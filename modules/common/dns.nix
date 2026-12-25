@@ -48,7 +48,7 @@ let
   };
 in
 {
-  flake.modules.nixos.dns = { config, ... }: {
+  flake.modules.nixos.common = { config, ... }: {
     services.dnscrypt-proxy = {
       enable = true;
       upstreamDefaults = false;
@@ -66,7 +66,7 @@ in
     };
   };
 
-  flake.modules.darwin.dns = { config, lib, ... }: {
+  flake.modules.darwin.common = { config, lib, ... }: {
     services.dnscrypt-proxy = {
       enable = true;
       settings =

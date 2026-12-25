@@ -1,9 +1,10 @@
 { inputs, ... }:
 {
+  # TODO: rename to mocha to enable
   flake.modules.nixos.mocha-moonshine =
     { pkgs, ... }:
     let
-      # shut down a running desktop Steam so the streamed instance becomes primary
+      # Shut down desktop Steam in favor of the streamed instance
       steamShutdown = [
         [
           "/run/current-system/sw/bin/bash"

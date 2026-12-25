@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.affogato-memory = { ... }: {
+  flake.modules.nixos.affogato = { ... }: {
     boot.kernelParams = [
       "zswap.enabled=1"
       "zswap.compressor=zstd"

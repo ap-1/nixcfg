@@ -31,16 +31,16 @@ let
   };
 in
 {
-  flake.modules.nixos.gpg.nixpkgs.overlays = [
+  flake.modules.nixos.common.nixpkgs.overlays = [
     sqPqcOverlay
     chameleonPqcOverlay
   ];
-  flake.modules.darwin.gpg.nixpkgs.overlays = [
+  flake.modules.darwin.common.nixpkgs.overlays = [
     sqPqcOverlay
     chameleonPqcOverlay
   ];
 
-  flake.modules.homeManager.gpg =
+  flake.modules.homeManager.common =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

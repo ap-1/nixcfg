@@ -112,6 +112,6 @@ let
     };
 in
 {
-  flake.modules.nixos.distributed-builds = mkOffload "@wheel";
-  flake.modules.darwin.distributed-builds = mkOffload "@admin";
+  flake.modules.nixos.common = mkOffload "@wheel";
+  flake.modules.darwin.common = mkOffload "@admin";
 }

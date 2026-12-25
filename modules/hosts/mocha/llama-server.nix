@@ -4,7 +4,7 @@ let
   ports = config.flake.ports;
 in
 {
-  flake.modules.nixos.mocha-llama-server =
+  flake.modules.nixos.mocha =
     {
       config,
       pkgs,

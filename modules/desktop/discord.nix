@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.discord =
+  flake.modules.homeManager.desktop =
     {
       lib,
       pkgs,

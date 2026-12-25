@@ -46,6 +46,6 @@ let
     };
 in
 {
-  flake.modules.nixos.umvpn = umvpn;
-  flake.modules.darwin.umvpn = umvpn;
+  flake.modules.nixos.desktop = umvpn;
+  flake.modules.darwin.desktop = umvpn;
 }

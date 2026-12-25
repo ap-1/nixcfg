@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.mocha-configuration = { pkgs, ... }: {
-    # Use the systemd-boot EFI boot loader.
+  flake.modules.nixos.mocha = { pkgs, ... }: {
+    # Use the systemd-boot EFI boot loader
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 

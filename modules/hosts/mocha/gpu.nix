@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.mocha-gpu = { ... }: {
+  flake.modules.nixos.mocha = { ... }: {
     # Enables amdgpu overdrive
     boot.kernelParams = [ "amdgpu.ppfeaturemask=0xffffffff" ];
 

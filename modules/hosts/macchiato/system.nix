@@ -31,7 +31,7 @@
           imports = [
             config.flake.modules.homeManager.common
             config.flake.modules.homeManager.desktop
-            config.flake.modules.homeManager.macchiato
+            config.flake.modules.homeManager.linux-desktop
           ];
 
           home.stateVersion = "26.05";

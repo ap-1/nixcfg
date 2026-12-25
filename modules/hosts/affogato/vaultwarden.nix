@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.affogato-vaultwarden = { config, ... }: {
+  flake.modules.nixos.affogato = { config, ... }: {
     age.secrets.vaultwarden = {
       file = ../../../secrets/vaultwarden.age;
       owner = "vaultwarden";

@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.homeManager.stylix = { pkgs, lib, ... }: {
+  flake.modules.homeManager.common = { pkgs, lib, ... }: {
     imports = [ inputs.stylix.homeModules.stylix ];
 
     stylix = {

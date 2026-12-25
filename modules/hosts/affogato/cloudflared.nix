@@ -5,7 +5,7 @@ let
   tunnelId = config.flake.hosts.affogato.cloudflareTunnel;
 in
 {
-  flake.modules.nixos.affogato-cloudflared =
+  flake.modules.nixos.affogato =
     {
       config,
       lib,

@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.homeManager.catppuccin = { ... }: {
+  flake.modules.homeManager.common = { ... }: {
     imports = [ inputs.catppuccin.homeModules.catppuccin ];
 
     catppuccin = {

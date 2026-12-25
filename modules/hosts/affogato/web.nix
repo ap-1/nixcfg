@@ -4,7 +4,7 @@ let
   public = config.flake.services.public;
 in
 {
-  flake.modules.nixos.affogato-web = { config, ... }: {
+  flake.modules.nixos.affogato = { config, ... }: {
     age.secrets.cloudflare-dns.file = ../../../secrets/cloudflare-dns.age;
 
     services.webProxy = {

@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.filechooser =
+  flake.modules.nixos.desktop =
     { pkgs, lib, ... }:
     {
       imports = [
@@ -18,7 +18,7 @@
       };
     };
 
-  flake.modules.homeManager.filechooser =
+  flake.modules.homeManager.linux-desktop =
     {
       osConfig,
       pkgs,

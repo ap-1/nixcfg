@@ -10,7 +10,7 @@ let
   tailnetAliases = config.flake.services.tailnet;
 in
 {
-  flake.modules.nixos.affogato-headscale = { config, ... }: {
+  flake.modules.nixos.affogato = { config, ... }: {
     imports = [ inputs.headscale.nixosModules.default ];
 
     age.secrets.headscale-oidc.file = ../../../secrets/kanidm-oauth2-headscale.age;

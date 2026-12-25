@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.mocha-hardware-configuration =
+  flake.modules.nixos.mocha =
     {
       config,
       lib,

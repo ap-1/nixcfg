@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.cortado-configuration =
+  flake.modules.darwin.cortado =
     {
       self,
       inputs,

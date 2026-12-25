@@ -3,7 +3,7 @@ let
   hosts = config.flake.hosts;
 in
 {
-  flake.modules.nixos.nix-settings =
+  flake.modules.nixos.common =
     {
       config,
       lib,
@@ -49,7 +49,7 @@ in
         ];
     };
 
-  flake.modules.darwin.nix-settings =
+  flake.modules.darwin.common =
     {
       config,
       lib,

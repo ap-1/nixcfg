@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.homeManager.git = { pkgs, ... }: {
+  flake.modules.homeManager.common = { pkgs, ... }: {
     programs.git = {
       enable = true;
       signing = {

@@ -3,7 +3,7 @@ let
   hosts = config.flake.hosts;
 in
 {
-  flake.modules.nixos.affogato-configuration = {
+  flake.modules.nixos.affogato = {
     age.identityPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
 
     networking.hostName = "affogato";

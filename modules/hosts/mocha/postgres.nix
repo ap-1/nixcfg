@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.mocha-postgres =
+  flake.modules.nixos.mocha =
     {
       config,
       lib,

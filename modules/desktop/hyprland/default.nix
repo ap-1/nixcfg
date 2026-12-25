@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.hyprland = { ... }: {
+  flake.modules.homeManager.linux-desktop = { ... }: {
     wayland.windowManager.hyprland = {
       enable = true;
       configType = "lua";
@@ -21,7 +21,7 @@
     services.dunst.enable = true;
   };
 
-  flake.modules.nixos.hyprland = { pkgs, ... }: {
+  flake.modules.nixos.desktop = { pkgs, ... }: {
     programs.hyprland.enable = true;
     environment.variables.NIXOS_OZONE_WL = 1; # Configure Electron / CEF apps to use Wayland
 

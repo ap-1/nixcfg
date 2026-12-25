@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.web-proxy =
+  flake.modules.nixos.common =
     {
       config,
       lib,

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.mocha-memory = { ... }: {
+  flake.modules.nixos.mocha = { ... }: {
     boot.kernelParams = [
       "zswap.enabled=1"
       "zswap.compressor=zstd"

@@ -35,6 +35,7 @@
             config.flake.modules.homeManager.common
             config.flake.modules.homeManager.desktop
             config.flake.modules.homeManager.mocha
+            config.flake.modules.homeManager.linux-desktop
 
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
           ];

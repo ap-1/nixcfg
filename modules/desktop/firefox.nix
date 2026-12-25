@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.firefox =
+  flake.modules.homeManager.desktop =
     {
       pkgs,
       config,
@@ -204,11 +204,11 @@
       };
     };
 
-  flake.modules.nixos.firefox = { ... }: {
+  flake.modules.nixos.desktop = { ... }: {
     nixpkgs.overlays = [ inputs.firefox-addons.overlays.default ];
   };
 
-  flake.modules.darwin.firefox = { ... }: {
+  flake.modules.darwin.desktop = { ... }: {
     nixpkgs.overlays = [ inputs.firefox-addons.overlays.default ];
   };
 }

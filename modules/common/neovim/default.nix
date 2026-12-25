@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.neovim =
+  flake.modules.homeManager.common =
     { pkgs, ... }:
     {
       programs.neovim = {
@@ -37,13 +37,13 @@
       xdg.configFile."nvim/lua".source = ./lua;
     };
 
-  flake.modules.nixos.neovim =
+  flake.modules.nixos.common =
     { pkgs, ... }:
     {
       environment.etc."nvim/runtime".source = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
     };
 
-  flake.modules.darwin.neovim =
+  flake.modules.darwin.common =
     { pkgs, ... }:
     {
       environment.etc."nvim/runtime".source = "${pkgs.neovim-unwrapped}/share/nvim/runtime";

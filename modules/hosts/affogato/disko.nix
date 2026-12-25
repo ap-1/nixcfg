@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.affogato-disko = {
+  flake.modules.nixos.affogato = {
     disko.devices = {
       # tmpfs root
       nodev."/" = {

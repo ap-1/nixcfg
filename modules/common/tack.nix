@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.tack =
+  flake.modules.nixos.common =
     { pkgs, ... }:
     {
       programs.tack = {
@@ -9,7 +9,7 @@
       };
     };
 
-  flake.modules.darwin.tack =
+  flake.modules.darwin.common =
     { pkgs, ... }:
     {
       environment.systemPackages = [ inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.tack ];

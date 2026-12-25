@@ -4,9 +4,8 @@ This config follows the [dendritic pattern](https://github.com/mightyiam/dendrit
 
 ## Layout
 
-- `common/` and `desktop/` hold feature modules grouped by scope. `common/` applies to every host, `desktop/` to the graphical hosts. Each defines a `flake.modules.{nixos,homeManager,darwin}.<name>`.
+- `common/` and `desktop/` hold feature modules grouped by scope (modules applied to every host, modules applied to graphical hosts, respectively).
 - `hosts/<name>/` holds the modules specific to one host, plus that host's `system.nix`.
-- `roles/` bundle those modules under a name (`common`, `desktop`, and one per host) for a configuration to import.
 - `data/` hold flake-level data registries, read elsewhere via `config.flake.*`.
 - `terranix/` holds the [terranix](https://terranix.org/) configuration for Cloudflare DNS.
 
@@ -14,9 +13,9 @@ This config follows the [dendritic pattern](https://github.com/mightyiam/dendrit
 
 `flake.nix` calls `mkFlake` with the treefmt and terranix flake modules plus two that shape the config. `flake-parts.flakeModules.modules` provides the `flake.modules.<class>.<name>` option, and `import-tree ./modules` pulls every module file into that single evaluation. Each file then contributes one part of the flake:
 
-- feature modules and roles populate `flake.modules.{nixos,homeManager,darwin}`; a role is a module whose `imports` reference other modules as `config.flake.modules.<class>.<name>`.
+- feature modules add themselves to a bundle by defining `flake.modules.{nixos,homeManager,darwin}.<bundle>`. The bundles are `common`, `desktop`, `linux-desktop`, and one for each host.
 - data files set `flake.{meta,hosts,services}`, readable from any module through `config.flake.*`.
-- a host's `system.nix` calls `nixosSystem` or `darwinSystem` to build its `flake.{nixos,darwin}Configurations.<host>` output from the bundles it needs (its host role, `common`, and `desktop` on graphical hosts) plus flake inputs such as agenix and home-manager.
+- a host's `system.nix` calls `nixosSystem` or `darwinSystem` to build its `flake.{nixos,darwin}Configurations.<host>` output from the bundles it needs (its host bundle, `common`, and `desktop` on graphical hosts) plus flake inputs such as agenix and home-manager.
 
 ## Hosts
 
@@ -27,7 +26,7 @@ This config follows the [dendritic pattern](https://github.com/mightyiam/dendrit
 
 All four join the self-hosted [tailnet](networking.md). Per-host hardware is in [hosts](hosts.md).
 
-affogato imports the [srvos](https://github.com/nix-community/srvos) `server` and `hardware-hetzner-cloud` modules, and mocha, cortado, and macchiato import its `desktop` module. The common role adds the `mixins-terminfo` and `mixins-trusted-nix-caches` mixins on all hosts.
+affogato imports the [srvos](https://github.com/nix-community/srvos) `server` and `hardware-hetzner-cloud` modules, and mocha, cortado, and macchiato import its `desktop` module. The common bundle adds the `mixins-terminfo` and `mixins-trusted-nix-caches` mixins on all hosts.
 
 ## Exposure
 

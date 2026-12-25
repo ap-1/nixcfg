@@ -25,7 +25,7 @@ affogato uses Caddy only for `services.public`, issuing a per-name certificate a
 Most public services on affogato are served through a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/), which hides affogato's IP and requires no inbound ports. cloudflared makes an outbound connection to Cloudflare's edge and proxies incoming requests to each service's localhost port. A tunnel service comprises:
 
 - an entry in `services.tunnel.<name>` whose value is the localhost URL;
-- a module binding the app to its local port, imported by affogato's role.
+- a module binding the app to its local port, defined under `flake.modules.nixos.affogato`.
 
 kanidm's HTTPS origin has TLS verification disabled since it uses an internal certificate.
 
@@ -36,7 +36,7 @@ headscale cannot go through a Cloudflare Tunnel because it uses custom HTTP upgr
 A direct public service is fronted by Caddy with its own ACME certificate and direct DNS records:
 
 - an entry in `services.public.<name>` whose value is its Caddy site block;
-- a module binding the app to its local port, imported by affogato's role.
+- a module binding the app to its local port, defined under `flake.modules.nixos.affogato`.
 
 A stateful service additionally has its state directory in affogato's [preservation set](architecture.md#persistence).
 

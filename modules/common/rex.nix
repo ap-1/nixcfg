@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.rex = {
+  flake.modules.nixos.common = {
     imports = [ inputs.rex.nixosModules.default ];
 
     services.rex = {

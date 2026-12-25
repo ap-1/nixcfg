@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.zed-editor = { pkgs, ... }: {
+  flake.modules.homeManager.desktop = { pkgs, ... }: {
     programs.zed-editor = {
       enable = true;
       installRemoteServer = true;

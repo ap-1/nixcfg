@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.wireless = {
+  flake.modules.nixos.desktop = {
     networking = {
       networkmanager = {
         enable = true;

@@ -5,7 +5,7 @@ let
   hostname = "pds.${meta.domain}";
 in
 {
-  flake.modules.nixos.affogato-tranquil-pds = { config, ... }: {
+  flake.modules.nixos.affogato = { config, ... }: {
     age.secrets.tranquil-pds-env.file = ../../../secrets/tranquil-pds-env.age;
 
     services.tranquil-pds = {

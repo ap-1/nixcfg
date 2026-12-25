@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.desktop-packages = { pkgs, ... }: {
+  flake.modules.nixos.desktop = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       wiremix # pipewire tui
       impala # iwd tui
@@ -10,13 +10,13 @@
     ];
   };
 
-  flake.modules.darwin.desktop-packages = { pkgs, ... }: {
+  flake.modules.darwin.desktop = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       darwin.PowerManagement
     ];
   };
 
-  flake.modules.homeManager.desktop-packages =
+  flake.modules.homeManager.desktop =
     {
       pkgs,
       lib,

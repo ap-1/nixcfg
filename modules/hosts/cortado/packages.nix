@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.cortado-packages = { pkgs, ... }: {
+  flake.modules.homeManager.cortado = { pkgs, ... }: {
     home.packages = with pkgs; [
       colima
       container

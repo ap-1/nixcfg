@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.homeManager.spicetify = { lib, pkgs, ... }: {
+  flake.modules.homeManager.desktop = { lib, pkgs, ... }: {
     imports = [ inputs.spicetify-nix.homeManagerModules.spicetify ];
 
     programs.spicetify = lib.mkIf (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.spotify) {

@@ -75,7 +75,7 @@ let
   };
 in
 {
-  flake.modules.nixos.affogato-kanidm =
+  flake.modules.nixos.affogato =
     {
       config,
       pkgs,

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.affogato-postgres = { pkgs, ... }: {
+  flake.modules.nixos.affogato = { pkgs, ... }: {
     services.postgresql.package = pkgs.postgresql_18;
     services.postgresqlBackup.enable = true;
   };

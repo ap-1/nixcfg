@@ -90,11 +90,11 @@ let
     };
 in
 {
-  flake.modules.nixos.ncro = {
+  flake.modules.nixos.common = {
     imports = [ (mkNcro inputs.ncro.nixosModules.ncro) ];
     systemd.services.nix-daemon.environment.NIX_CONFIG = daemonConfig;
   };
-  flake.modules.darwin.ncro = {
+  flake.modules.darwin.common = {
     imports = [ (mkNcro inputs.ncro.darwinModules.ncro) ];
     launchd.daemons.nix-daemon.serviceConfig.EnvironmentVariables.NIX_CONFIG = daemonConfig;
   };

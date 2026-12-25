@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.macchiato-hardware-configuration =
+  flake.modules.nixos.macchiato =
     { lib, modulesPath, ... }:
     {
       imports = [

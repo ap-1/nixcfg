@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.macchiato-configuration = {
+  flake.modules.nixos.macchiato = {
     networking.hostName = "macchiato";
 
     hardware.asahi = {

@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.theme = { pkgs, ... }: {
+  flake.modules.homeManager.linux-desktop = { pkgs, ... }: {
     fonts.fontconfig.enable = true;
 
     xdg.userDirs = {

@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.affogato-headplane = { config, ... }: {
+  flake.modules.nixos.affogato = { config, ... }: {
     age.secrets.headplane-cookie-secret = {
       file = ../../../secrets/headplane-cookie-secret.age;
       owner = config.services.headscale.user;

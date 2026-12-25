@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.mocha-glkvm = {
+  flake.modules.nixos.mocha = {
     services.keyd = {
       enable = true;
       keyboards.glkvm = {

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.mocha-suwayomi = { ... }: {
+  flake.modules.nixos.mocha = { ... }: {
     services.webProxy.sites.suwayomi = "reverse_proxy http://127.0.0.1:14567";
 
     services.flaresolverr = {

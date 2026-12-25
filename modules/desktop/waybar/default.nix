@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.waybar = { ... }: {
+  flake.modules.homeManager.linux-desktop = { ... }: {
     programs.waybar = {
       enable = true;
       systemd.enable = true;

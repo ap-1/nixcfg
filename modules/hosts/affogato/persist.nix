@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.affogato-persist = {
+  flake.modules.nixos.affogato = {
     preservation = {
       enable = true;
       preserveAt."/persist" = {

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.affogato-atuin = {
+  flake.modules.nixos.affogato = {
     services.atuin = {
       enable = true;
       host = "0.0.0.0";

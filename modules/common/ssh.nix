@@ -30,7 +30,7 @@ let
   ) hosts;
 in
 {
-  flake.modules.nixos.ssh = {
+  flake.modules.nixos.common = {
     services.openssh = {
       enable = true;
       settings.PermitRootLogin = "no";
@@ -48,7 +48,7 @@ in
     programs.ssh.knownHosts = knownHosts;
   };
 
-  flake.modules.darwin.ssh = {
+  flake.modules.darwin.common = {
     services.openssh = {
       enable = true;
       extraConfig = "PermitRootLogin no";
@@ -67,7 +67,7 @@ in
     };
   };
 
-  flake.modules.homeManager.ssh =
+  flake.modules.homeManager.common =
     {
       config,
       pkgs,

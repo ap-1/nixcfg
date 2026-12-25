@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.mocha-networking = { config, pkgs, ... }: {
+  flake.modules.nixos.mocha = { config, pkgs, ... }: {
     networking.hostName = "mocha";
 
     # TODO: not in linux-firmware yet (https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/946)

@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.nixos.users = { pkgs, ... }: {
+  flake.modules.nixos.common = { pkgs, ... }: {
     users.users.anish = {
       isNormalUser = true;
       shell = pkgs.zsh;

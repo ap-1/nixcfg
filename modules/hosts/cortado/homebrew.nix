@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.cortado-homebrew = {
+  flake.modules.darwin.cortado = {
     system.primaryUser = "anish";
 
     nix-homebrew = {

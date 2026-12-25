@@ -3,7 +3,7 @@ let
   hosts = config.flake.hosts;
 in
 {
-  flake.modules.nixos.iets =
+  flake.modules.nixos.common =
     {
       config,
       lib,
@@ -27,7 +27,7 @@ in
       environment.variables.IETS_WORKERS = toString hosts.${config.networking.hostName}.ietsWorkers;
     };
 
-  flake.modules.darwin.iets =
+  flake.modules.darwin.common =
     {
       config,
       lib,

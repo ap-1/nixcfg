@@ -3,7 +3,7 @@ let
   meta = config.flake.meta;
 in
 {
-  flake.modules.homeManager.shell =
+  flake.modules.homeManager.common =
     {
       lib,
       pkgs,

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.affogato-hardware-configuration = { lib, ... }: {
+  flake.modules.nixos.affogato = { lib, ... }: {
     # Hetzner Cloud virtio-scsi
     boot.initrd.availableKernelModules = [
       "ata_piix"
