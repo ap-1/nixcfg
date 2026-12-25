@@ -4,12 +4,7 @@ let
 in
 {
   flake.modules.nixos.common =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, ... }:
     let
       host = hosts.${config.networking.hostName};
     in
@@ -27,35 +22,10 @@ in
           "cgroups"
         ];
       };
-
-      nixpkgs.config.allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "discord-canary"
-          "discord-canary-unwrapped"
-          "slack"
-          "firefox-bin"
-          "firefox-bin-unwrapped"
-          "enhancer-for-youtube"
-          "pay-by-privacy"
-          "apple_cursor"
-          "spotify"
-          "steam"
-          "steam-unwrapped"
-          "open-webui"
-          "bluebubbles"
-          "objectbox-linux" # bluebubbles
-          "antigravity-cli"
-        ];
     };
 
   flake.modules.darwin.common =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, pkgs, ... }:
     let
       host = hosts.${config.networking.hostName};
     in
@@ -66,22 +36,5 @@ in
         max-jobs = host.maxJobs;
         inherit (host) cores;
       };
-
-      nixpkgs.config.allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "discord-canary"
-          "slack"
-          "firefox-bin"
-          "firefox-bin-unwrapped"
-          "tailscale-gui"
-          "enhancer-for-youtube"
-          "pay-by-privacy"
-          "apple_cursor"
-          "spotify"
-          "shottr"
-          "mos"
-          "antigravity-cli"
-        ];
     };
 }

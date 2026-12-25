@@ -1,5 +1,14 @@
 { inputs, ... }:
 {
+  unfree = [
+    "antigravity-cli"
+    "bluebubbles"
+    "objectbox-linux" # bluebubbles
+    "discord-canary"
+    "discord-canary-unwrapped"
+    "slack"
+  ];
+
   flake.modules.nixos.desktop = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       wiremix # pipewire tui

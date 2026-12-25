@@ -1,4 +1,9 @@
 {
+  unfree = [
+    "mos"
+    "shottr"
+  ];
+
   flake.modules.homeManager.cortado = { pkgs, ... }: {
     home.packages = with pkgs; [
       colima

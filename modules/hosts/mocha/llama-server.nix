@@ -4,6 +4,8 @@ let
   ports = config.flake.ports;
 in
 {
+  unfree = [ "open-webui" ];
+
   flake.modules.nixos.mocha =
     {
       config,

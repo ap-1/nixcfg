@@ -1,4 +1,6 @@
 { inputs, ... }: {
+  unfree = [ "spotify" ];
+
   flake.modules.homeManager.desktop = { lib, pkgs, ... }: {
     imports = [ inputs.spicetify-nix.homeManagerModules.spicetify ];
 

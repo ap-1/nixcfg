@@ -1,5 +1,12 @@
 { inputs, ... }:
 {
+  unfree = [
+    "firefox-bin"
+    "firefox-bin-unwrapped"
+    "enhancer-for-youtube"
+    "pay-by-privacy"
+  ];
+
   flake.modules.homeManager.desktop =
     {
       pkgs,

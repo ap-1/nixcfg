@@ -1,4 +1,6 @@
 { inputs, ... }: {
+  unfree = [ "apple_cursor" ];
+
   flake.modules.homeManager.common = { pkgs, lib, ... }: {
     imports = [ inputs.stylix.homeModules.stylix ];
 

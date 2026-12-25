@@ -1,4 +1,9 @@
 {
+  unfree = [
+    "steam"
+    "steam-unwrapped"
+  ];
+
   flake.modules.nixos.mocha = { pkgs, ... }: {
     nixpkgs.config.permittedInsecurePackages = [
       "openssl-1.1.1w"
