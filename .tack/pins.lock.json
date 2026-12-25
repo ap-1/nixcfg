@@ -167,8 +167,8 @@
     "narHash": "sha256-zSyRea/mnNy15YCqh1lnbk+9x14NIbIjcvKBaXjFzQk=",
     "lastModified": 1797704897,
     "patched": {
-      "path": "/nix/store/czhmw4xw141266g8njzdkr201qmqpa8w-source",
-      "narHash": "sha256-27O8ftY81xP4JZ8m7nN4IBYjgxKohdE0+gYA3+42uoA=",
+      "path": "/nix/store/vz649ppi4rxjnrs7skj3gpp5d98qqsif-source",
+      "narHash": "sha256-xy0lWIvZM3W06/atf9GiQ4d6G4CZvL/SqSnjoYwC0QE=",
       "lastModified": 1797704897,
       "patches": [
         {
@@ -177,9 +177,16 @@
           "file": "patches/nix-darwin/pr-1815.patch",
           "sha256": "74babc5283ab787031797d6624d89e72624dd1eb32d2879db1ab0ed702212f94",
           "head": "eae662fdb20b3e89da05d0ee16ca71fb0b7003cb"
+        },
+        {
+          "source": "https://github.com/nix-darwin/nix-darwin/pull/1965",
+          "url": "https://github.com/nix-darwin/nix-darwin/pull/1965",
+          "file": "patches/nix-darwin/pr-1965.patch",
+          "sha256": "882c05429407720e53bdbc8d967e57e9d5cb2b9446eab82cd97302eb510dec53",
+          "head": "f83cf6ec419eabc8f000f49fd2a84534ac15c480"
         }
       ],
-      "diff": "1564ac0ae2c93bb5d01204c0c1c51ceb2aacaa6e7dacbd41a372e84b93ed4378"
+      "diff": "136280fbc7d2990fac09e9de36cfc2aa6b8220f28300869f4c196e9df1778a5a"
     }
   },
   "nix-flatpak": {

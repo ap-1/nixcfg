@@ -65,9 +65,10 @@ url = "github:xddxdd/nix-cachyos-kernel/release"
 exclude_follow = ["nixpkgs"]
 
 # TODO: https://github.com/nix-darwin/nix-darwin/pull/1815
+# TODO: https://github.com/nix-darwin/nix-darwin/pull/1965
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin"
-patches = ["https://github.com/nix-darwin/nix-darwin/pull/1815"]
+patches = ["https://github.com/nix-darwin/nix-darwin/pull/1815", "https://github.com/nix-darwin/nix-darwin/pull/1965"]
 
 [inputs.nix-flatpak]
 url = "github:gmodena/nix-flatpak"

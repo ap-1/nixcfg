@@ -67,13 +67,7 @@ in
     services.openssh = {
       enable = true;
       extraConfig = "PermitRootLogin no";
-      # TODO: add mldsa44-ed25519 once macOS has OpenSSH 10.6
-      hostKeys = [
-        {
-          type = "ed25519";
-          path = "/etc/ssh/ssh_host_ed25519_key";
-        }
-      ];
+      inherit hostKeys;
     };
     programs.ssh.knownHosts = knownHosts;
     users.users.anish.openssh.authorizedKeys = {
