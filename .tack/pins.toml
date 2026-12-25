@@ -131,3 +131,6 @@ exclude_follow = ["nixpkgs"]
 # TODO: https://github.com/juanfont/headscale/pull/3554
 [inputs.headscale]
 url = "github:juanfont/headscale"
+
+[inputs.cmuvpn]
+url = "github:ap-1/cmuvpn"

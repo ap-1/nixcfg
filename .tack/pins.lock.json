@@ -3,6 +3,7 @@
     "agenix": "github:ryantm/agenix",
     "autolith": "github:lambda-symbolics/autolith",
     "catppuccin": "github:catppuccin/nix",
+    "cmuvpn": "github:ap-1/cmuvpn",
     "disko": "github:nix-community/disko",
     "firefox-addons": "gitlab:rycee/nur-expressions",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -58,6 +59,15 @@
     "rev": "f487f55be3ef07adbd74b6bb26522a9c16b64b46",
     "narHash": "sha256-u7rsfuxURadPpvUvrwLwlcmJAs157VMQC1XgPAESSA0=",
     "lastModified": 1797579497,
+    "public": true
+  },
+  "cmuvpn": {
+    "type": "github",
+    "owner": "ap-1",
+    "repo": "cmuvpn",
+    "rev": "a177d62c832b22f8c5f5accc521f69fede599da341422ee89d71ea53730c0657",
+    "narHash": "sha256-HRWyAC9NWXQQLyoRcjpaDKWS3qQaEu0sHE67Z8sZOiQ=",
+    "lastModified": 1796764277,
     "public": true
   },
   "disko": {
