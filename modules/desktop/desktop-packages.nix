@@ -47,7 +47,8 @@
           antigravity-cli
           inputs.autolith.packages.${stdenv.hostPlatform.system}.default
         ]
-        ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform slack) [
+        ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
+          discord-canary
           slack
         ]
         ++ lib.optionals stdenv.hostPlatform.isDarwin [

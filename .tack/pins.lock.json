@@ -11,7 +11,6 @@
     "iets": "github:numtide/iets",
     "import-tree": "github:vic/import-tree",
     "llm-pkgs": "git+https://codeberg.org/anish/llm-pkgs",
-    "moonlight": "github:moonlight-mod/moonlight",
     "moonshine": "github:hgaiser/moonshine/v0.16.1",
     "ncro": "github:manic-systems/ncro",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
@@ -132,15 +131,6 @@
     "rev": "57ec79147785fa9f1af039bbad90c29130450a2e",
     "narHash": "sha256-Ey6bd9RQLhbQbqmE7n7BbMQtdZkt9vQKlLrzGsLvVIU=",
     "lastModified": 1794281479
-  },
-  "moonlight": {
-    "type": "github",
-    "owner": "moonlight-mod",
-    "repo": "moonlight",
-    "rev": "649f96a05468a238c9f021021b4993036ca75b0f",
-    "narHash": "sha256-E51fkzzqe1nZt3S/9f0zJWEo5XKQ23A7Bllqrd/Cndc=",
-    "lastModified": 1793205548,
-    "public": true
   },
   "moonshine": {
     "type": "github",
