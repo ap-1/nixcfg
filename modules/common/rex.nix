@@ -16,6 +16,7 @@
     systemd.services.rex = {
       wants = [ "tailscale-online.target" ];
       after = [ "tailscale-online.target" ];
+      restartIfChanged = false;
     };
 
     environment.sessionVariables.REX_RUNTIME_DIR = "/run/rex";
