@@ -110,6 +110,7 @@ url = "github:nix-community/srvos"
 
 [inputs.stylix]
 url = "github:nix-community/stylix"
+follows = { base16 = "base16" }
 
 [inputs.tack]
 url = "github:manic-systems/tack"
@@ -134,3 +135,8 @@ url = "github:juanfont/headscale"
 
 [inputs.cmuvpn]
 url = "github:ap-1/cmuvpn"
+
+# TODO: https://github.com/SenchoPens/base16.nix/pull/28
+[inputs.base16]
+url = "github:SenchoPens/base16.nix"
+patches = ["https://github.com/SenchoPens/base16.nix/pull/28"]

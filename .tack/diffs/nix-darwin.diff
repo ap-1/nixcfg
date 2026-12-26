@@ -59,7 +59,7 @@ diff --git a/modules/services/tailscale.nix b/modules/services/tailscale.nix
 diff --git a/tests/services-openssh.nix b/tests/services-openssh.nix
 --- a/tests/services-openssh.nix
 +++ b/tests/services-openssh.nix
-@@ -16,6 +16,10 @@
+@@ -22,6 +22,10 @@
        path = "/etc/ssh/custom_host_rsa_key";
        bits = 4096;
      }
@@ -70,7 +70,7 @@ diff --git a/tests/services-openssh.nix b/tests/services-openssh.nix
    ];
  
    test = ''
-@@ -25,6 +29,7 @@
+@@ -32,6 +36,7 @@
      echo >&2 "checking for HostKey directives in /etc/ssh/sshd_config.d/099-host-keys.conf"
      grep 'HostKey /etc/ssh/custom_host_ed25519_key' ${config.out}/etc/ssh/sshd_config.d/099-host-keys.conf
      grep 'HostKey /etc/ssh/custom_host_rsa_key' ${config.out}/etc/ssh/sshd_config.d/099-host-keys.conf
@@ -78,7 +78,7 @@ diff --git a/tests/services-openssh.nix b/tests/services-openssh.nix
  
      echo >&2 "checking that default keys are absent from config"
      (! grep 'HostKey /etc/ssh/ssh_host_rsa_key' ${config.out}/etc/ssh/sshd_config.d/099-host-keys.conf)
-@@ -41,5 +46,7 @@
+@@ -48,5 +53,7 @@
      grep '\-t rsa' ${config.out}/activate
      grep '\-b 4096' ${config.out}/activate
      grep '\-f /etc/ssh/custom_host_rsa_key' ${config.out}/activate
