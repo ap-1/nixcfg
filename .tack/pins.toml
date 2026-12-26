@@ -84,7 +84,7 @@ url = "github:nix-community/nixos-apple-silicon"
 
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
-patches = ["https://github.com/NixOS/nixpkgs/pull/607096", "https://github.com/NixOS/nixpkgs/pull/607414"]
+patches = ["https://github.com/NixOS/nixpkgs/pull/607096", "https://github.com/NixOS/nixpkgs/pull/607414", "https://github.com/NixOS/nixpkgs/pull/600743"]
 
 # TODO: https://github.com/NixOS/nixpkgs/pull/570308
 [inputs.nixpkgs-termfilepickers]
