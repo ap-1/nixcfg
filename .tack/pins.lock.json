@@ -32,7 +32,6 @@
     "stylix": "github:nix-community/stylix",
     "tack": "github:manic-systems/tack",
     "terranix": "github:terranix/terranix",
-    "tobi": "git+https://tangled.org/ptr.pet/tobi?ref=main",
     "treefmt-nix": "github:numtide/treefmt-nix"
   },
   "agenix": {
@@ -267,7 +266,29 @@
     "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
     "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
     "lastModified": 1798133650,
-    "public": true
+    "public": true,
+    "patched": {
+      "path": "/nix/store/ccyp8c28nwyq2dpyjjvlfcjsqmmdgc6l-source",
+      "narHash": "sha256-wba5b6PqmUXwtbfOAXg6l63KoMJXsOsBRvuvo/aQv6g=",
+      "lastModified": 1798133650,
+      "patches": [
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/607096",
+          "url": "https://github.com/NixOS/nixpkgs/pull/607096",
+          "file": "patches/nixpkgs/pr-607096.patch",
+          "sha256": "3aedd5740aedac84e79d09a170164108127108b78cf7e0e733d2f6c6d9996fe0",
+          "head": "b87c95eec44e0f568173b3a1a7c2ab36871145e7"
+        },
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/607414",
+          "url": "https://github.com/NixOS/nixpkgs/pull/607414",
+          "file": "patches/nixpkgs/pr-607414.patch",
+          "sha256": "d036b5a4bd8a8a1eacfd5a857d43af06cd7ae2b9948301af9aafc6d3065427cd",
+          "head": "f68aa228308fee02d717b816dbcbee0ac15ee476"
+        }
+      ],
+      "diff": "b9acf71d8ca5d2411cb2fe725ebc7b1f8b2fbd98e711981808c8c09245d27bc7"
+    }
   },
   "nixpkgs-termfilepickers": {
     "type": "github",
@@ -355,14 +376,6 @@
     "narHash": "sha256-Rw5RJBWdYlVCcIcjBF0+Y0pQ6V1ojRReGmNiKjqC87o=",
     "lastModified": 1797701801,
     "public": true
-  },
-  "tobi": {
-    "type": "git",
-    "url": "https://tangled.org/ptr.pet/tobi",
-    "ref": "refs/heads/main",
-    "rev": "fa75fb3d8efbd944fc4928af854a1874293930eb",
-    "narHash": "sha256-ONQf1S2Ja9SjOVoXGyroZn81/U5l+DRYsc1OF1UtnPc=",
-    "lastModified": 1792541723
   },
   "treefmt-nix": {
     "type": "github",

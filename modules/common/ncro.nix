@@ -32,11 +32,6 @@ let
               narinfo_timeout = "15s";
             }
             {
-              url = "https://devenv.cachix.org";
-              priority = 30;
-              public_key = "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=";
-            }
-            {
               url = "https://cachix.cachix.org";
               priority = 40;
               public_key = "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM=";

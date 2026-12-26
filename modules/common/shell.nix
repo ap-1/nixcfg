@@ -21,13 +21,7 @@ in
         fzf
         trzsz-ssh
         inputs.npb.packages.${pkgs.stdenv.hostPlatform.system}.default
-        inputs.tobi.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
-
-      programs.devenv = {
-        enable = true;
-        enableZshIntegration = true;
-      };
 
       # enabled manually for catppuccin
       programs.bat.enable = true;
@@ -49,12 +43,11 @@ in
 
         shellAliases = {
           cat = "bat --style=plain --paging=never";
-          # tobi keeps activation alive if the ssh/wifi/tailscale session drops
           update =
             if pkgs.stdenv.hostPlatform.isDarwin then
               "nh darwin switch --no-rom ~/nixcfg"
             else
-              "tobi -- nh os switch --no-rom ~/nixcfg";
+              "nh os switch --no-rom ~/nixcfg";
         };
 
         initContent = lib.mkMerge [

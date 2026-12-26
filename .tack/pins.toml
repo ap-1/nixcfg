@@ -84,6 +84,7 @@ url = "github:nix-community/nixos-apple-silicon"
 
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
+patches = ["https://github.com/NixOS/nixpkgs/pull/607096", "https://github.com/NixOS/nixpkgs/pull/607414"]
 
 # TODO: https://github.com/NixOS/nixpkgs/pull/570308
 [inputs.nixpkgs-termfilepickers]
@@ -118,9 +119,6 @@ exclude_follow = ["nixpkgs"]
 
 [inputs.terranix]
 url = "github:terranix/terranix"
-
-[inputs.tobi]
-url = "git+https://tangled.org/ptr.pet/tobi?ref=main"
 
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
