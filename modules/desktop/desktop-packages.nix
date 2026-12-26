@@ -4,8 +4,6 @@
     "antigravity-cli"
     "bluebubbles"
     "objectbox-linux" # bluebubbles
-    "discord-canary"
-    "discord-canary-unwrapped"
     "slack"
   ];
 
@@ -57,7 +55,6 @@
           inputs.autolith.packages.${stdenv.hostPlatform.system}.default
         ]
         ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
-          discord-canary
           slack
         ]
         ++ lib.optionals stdenv.hostPlatform.isDarwin [
