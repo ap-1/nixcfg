@@ -15,6 +15,7 @@
     "llm-pkgs": "git+https://codeberg.org/anish/llm-pkgs",
     "moonshine": "github:hgaiser/moonshine/v0.16.1",
     "ncro": "github:manic-systems/ncro",
+    "nib": "github:manic-systems/nib",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nix-darwin": "github:nix-darwin/nix-darwin",
     "nix-flatpak": "github:gmodena/nix-flatpak",
@@ -183,6 +184,15 @@
     "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
     "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
     "lastModified": 1798161819,
+    "public": true
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "9d0c986f5d7d4f8943df9d307fe709453611759d",
+    "narHash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw=",
+    "lastModified": 1798296505,
     "public": true
   },
   "nix-cachyos-kernel": {

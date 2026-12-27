@@ -18,6 +18,7 @@
       rofi.enable = true;
       yazi.enable = true;
       zed.enable = true;
+      zed.icons.enable = true;
       waybar.enable = true;
     };
   };

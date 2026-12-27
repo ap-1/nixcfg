@@ -143,3 +143,6 @@ patches = ["https://github.com/SenchoPens/base16.nix/pull/28"]
 [inputs.nixcord]
 url = "github:4evy/nixcord"
 patches = ["https://github.com/4evy/nixcord/pull/273"]
+
+[inputs.nib]
+url = "github:manic-systems/nib"
