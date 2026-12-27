@@ -20,6 +20,7 @@
     "nix-flatpak": "github:gmodena/nix-flatpak",
     "nix-homebrew": "github:zhaofengli/nix-homebrew",
     "nix-index-database": "github:nix-community/nix-index-database",
+    "nixcord": "github:4evy/nixcord",
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nixpkgs-termfilepickers": "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers",
@@ -250,6 +251,30 @@
     "lastModified": 1797756384,
     "public": true
   },
+  "nixcord": {
+    "type": "github",
+    "owner": "4evy",
+    "repo": "nixcord",
+    "rev": "2f526b24186d1331eb4a8f157efd43f7fd01bb3c",
+    "narHash": "sha256-V3K0g6txJe2jCwOgvDXrBHtbcHthFI0avomCrUL24yc=",
+    "lastModified": 1798331602,
+    "public": true,
+    "patched": {
+      "path": "/nix/store/s3mh7gwy1yb3306h8jp3sd75h4sxdb2j-source",
+      "narHash": "sha256-MM8qLuzi+ukN86IeZUxwKANZev+x6prhYAyH3ceSn1M=",
+      "lastModified": 1798331602,
+      "patches": [
+        {
+          "source": "https://github.com/4evy/nixcord/pull/273",
+          "url": "https://github.com/4evy/nixcord/pull/273",
+          "file": "patches/nixcord/pr-273.patch",
+          "sha256": "05d0fdb86cebd18c19c313d459fe3f5b250d59921450d42faabec3b5d1029bd7",
+          "head": "cf0f58557d7200f084638e9fba08677991c3431c"
+        }
+      ],
+      "diff": "116970e8a297de45ae383d148c01bde7b86f75698b14f27760b212ced1cde237"
+    }
+  },
   "nixos-apple-silicon": {
     "type": "github",
     "owner": "nix-community",
@@ -268,8 +293,8 @@
     "lastModified": 1798133650,
     "public": true,
     "patched": {
-      "path": "/nix/store/gxikg5khvb1fbg18pgxf57mp3wqdwmc6-source",
-      "narHash": "sha256-LJUcCbPOOXa+FEgPln7xKIe25Y5+d+wfrh86g7fw61E=",
+      "path": "/nix/store/ccyp8c28nwyq2dpyjjvlfcjsqmmdgc6l-source",
+      "narHash": "sha256-wba5b6PqmUXwtbfOAXg6l63KoMJXsOsBRvuvo/aQv6g=",
       "lastModified": 1798133650,
       "patches": [
         {
@@ -285,16 +310,9 @@
           "file": "patches/nixpkgs/pr-607414.patch",
           "sha256": "d036b5a4bd8a8a1eacfd5a857d43af06cd7ae2b9948301af9aafc6d3065427cd",
           "head": "f68aa228308fee02d717b816dbcbee0ac15ee476"
-        },
-        {
-          "source": "https://github.com/NixOS/nixpkgs/pull/600743",
-          "url": "https://github.com/NixOS/nixpkgs/pull/600743",
-          "file": "patches/nixpkgs/pr-600743.patch",
-          "sha256": "2e21c1492a727b6d57e1ce397dbde19dca58bf989ff3a826156b12f14799ee0a",
-          "head": "dba26c616c812554497f4491104157cf53fcd6fb"
         }
       ],
-      "diff": "00ca7ca0ff7a9f57da9bcfe66632fa7c0eb6ff3173de987909f6fb4269c84579"
+      "diff": "b9acf71d8ca5d2411cb2fe725ebc7b1f8b2fbd98e711981808c8c09245d27bc7"
     }
   },
   "nixpkgs-termfilepickers": {
