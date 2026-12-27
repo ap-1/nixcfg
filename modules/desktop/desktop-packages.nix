@@ -51,7 +51,6 @@
           signal-desktop
           jujutsu
           rustup
-          elan
           antigravity-cli
           inputs.autolith.packages.${stdenv.hostPlatform.system}.default
         ]
@@ -65,6 +64,7 @@
         ++ lib.optionals stdenv.hostPlatform.isLinux [
           bluebubbles
           prismlauncher
+          elan
           foot
           libnotify
           nerd-fonts.fira-code
