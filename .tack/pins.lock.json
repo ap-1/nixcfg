@@ -91,9 +91,9 @@
     "type": "github",
     "owner": "ap-1",
     "repo": "cmuvpn",
-    "rev": "72af0fb5a20d14900aaba027d453e0eac9aa079f214c4c3a217d9a29c4eea43f",
-    "narHash": "sha256-Bm74xmIues6JVPX2yPQkwtYm993CaRBzRSGFDqTY5v4=",
-    "lastModified": 1798276257,
+    "rev": "d13bd464ecdf34edae65282eef176dd91ec58809fd101ad629535ce73eacae09",
+    "narHash": "sha256-uLoV8f7UuLZVr3j8ftpvnC8BcjTUx07+2/12HedSsyw=",
+    "lastModified": 1798418425,
     "public": true
   },
   "disko": {
