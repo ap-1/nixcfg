@@ -2,11 +2,9 @@
   flake.modules.homeManager.desktop =
     { lib, pkgs, ... }:
     let
-      inherit (pkgs.stdenv.hostPlatform) isDarwin system;
-      nib = inputs.nib.packages.${system};
-      zedData = if isDarwin then "Library/Application Support/Zed" else ".local/share/zed";
+      nib = inputs.nib.packages.${pkgs.stdenv.hostPlatform.system};
 
-      nixInjections =
+      injections =
         let
           string = "(indented_string_expression (string_fragment) @content) @injection.host";
           near = "${string} (_ ${string})";
@@ -23,6 +21,14 @@
               (#set! injection.language "${language}"))
           '';
 
+          file = language: extension: ''
+            (binding
+              attrpath: (attrpath (string_expression (string_fragment) @_name))
+              expression: [${string} ${wrapped}]
+              (#match? @_name "\\.${extension}$")
+              (#set! injection.language "${language}"))
+          '';
+
           comment = language: names: ''
             ((comment) @_comment
               .
@@ -36,6 +42,7 @@
             (attribute "bash" "(^\\\\w+(Phase|Hook|Check)|(pre|post)[A-Z]\\\\w+|script)$" wrapped)
             (attribute "bash" "^buildCommand$" "${string} ${wrapped}")
             (attribute "python" "^testScript$" "${string} ${wrapped}")
+            (file "lisp" "lisp")
             (comment "bash" "bash|sh")
             (comment "nginx" "nginx")
             (comment "nix" "nix")
@@ -43,7 +50,7 @@
           ]
         );
 
-      nixExtension =
+      extension =
         pkgs.runCommandLocal "zed-nix-extension"
           {
             src = pkgs.fetchurl {
@@ -55,48 +62,24 @@
           ''
             mkdir $out
             tar -xzf $src -C $out
-            cat ${nixInjections} >> $out/languages/nix/injections.scm
+            cat ${injections} >> $out/languages/nix/injections.scm
           '';
     in
     {
-      home.packages = [
-        nib.default
-        pkgs.go
-        pkgs.gopls
-      ];
-
-      home.file = {
-        "${zedData}/extensions/installed/nix".source = nixExtension;
-        # TODO: nib not yet in zed's extension registry
-        "${zedData}/extensions/installed/nib".source = nib.zed-extension;
-      };
+      home.packages = [ nib.default ];
 
       programs.zed-editor = {
-        enable = true;
-        installRemoteServer = true;
-        extensions = [
-          "ini"
-          "terraform"
-          "swift"
-          "lean4"
-          "svelte"
-          "toml"
-          "oxc"
-          "discord-presence"
-          "git-firefly"
-          "make"
-          "sql"
-        ];
-        userSettings = {
-          vim_mode = true;
-          base_keymap = "VSCode";
-          languages.Nix.language_servers = [
-            "nib"
-            "!nil"
-            "!nixd"
-            "..."
-          ];
+        localExtensions = {
+          nix = extension;
+          # TODO: nib not yet in zed's extension registry
+          nib = nib.zed-extension;
         };
+        userSettings.languages.Nix.language_servers = [
+          "nib"
+          "!nil"
+          "!nixd"
+          "..."
+        ];
       };
     };
 }
