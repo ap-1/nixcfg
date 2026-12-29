@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   unfree = [
     "antigravity-cli"
@@ -51,7 +50,6 @@
           jujutsu
           rustup
           antigravity-cli
-          inputs.autolith.packages.${stdenv.hostPlatform.system}.default
         ]
         ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
           slack

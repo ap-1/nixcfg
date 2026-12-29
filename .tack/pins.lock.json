@@ -2,6 +2,7 @@
   "$declared": {
     "agenix": "github:ryantm/agenix",
     "autolith": "github:lambda-symbolics/autolith",
+    "autolith-acp": "github:ayatofrench/autolith-acp",
     "base16": "github:SenchoPens/base16.nix",
     "catppuccin": "github:catppuccin/nix",
     "cmuvpn": "github:ap-1/cmuvpn",
@@ -49,10 +50,27 @@
     "type": "github",
     "owner": "lambda-symbolics",
     "repo": "autolith",
-    "rev": "d09bd34f4322da1b0b2828b579114d33e94027c0",
-    "narHash": "sha256-bF66LSuLT3/rxqPzZFxXpgOci6pP1sUDJ1bQjPoJbCs=",
-    "lastModified": 1798239690,
-    "public": true
+    "rev": "de5250d2f992aed7f8da0d2da3bf079badb9d16b",
+    "narHash": "sha256-VJuOwlC95LhIGc79yV6l1jFke3suto9Osed+mg28rg4=",
+    "lastModified": 1798525756,
+    "public": true,
+    "tag": "v0.82.2",
+    "version": "0.82.2"
+  },
+  "autolith-acp": {
+    "type": "github",
+    "owner": "ayatofrench",
+    "repo": "autolith-acp",
+    "rev": "691f534e8622d32291f0a44353e19068cd42b942",
+    "narHash": "sha256-R2MV4f7Vy7xSIIOOFRfK15lblHvPHF4/MTJcbMB+6XQ=",
+    "lastModified": 1798533826,
+    "archive": {
+      "hash": "sha256-YYwuZOuzKjd8LizJLejnwYwc3E90oUtlYnGnWT8ILTw=",
+      "outHash": "sha256-b0c5p0SnBSpb7iYITOyqWvN9Sany7j8/4KcORX5i7LE="
+    },
+    "public": true,
+    "tag": "v0.3.0",
+    "version": "0.3.0"
   },
   "base16": {
     "type": "github",
