@@ -190,9 +190,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "9d0c986f5d7d4f8943df9d307fe709453611759d",
-    "narHash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw=",
-    "lastModified": 1798296505,
+    "rev": "7af349f0ee1704357604840715a042448f4969ed",
+    "narHash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg=",
+    "lastModified": 1798405490,
     "public": true
   },
   "nix-cachyos-kernel": {
