@@ -54,6 +54,12 @@ in
       jujutsu.enable = true;
     };
 
+    programs.mergiraf = {
+      enable = true;
+      enableGitIntegration = true;
+      enableJujutsuIntegration = true;
+    };
+
     programs.gh = {
       enable = true;
       gitCredentialHelper.enable = true;
