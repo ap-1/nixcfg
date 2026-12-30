@@ -77,9 +77,9 @@
     "type": "github",
     "owner": "ap-1",
     "repo": "autolith-pi-ai",
-    "rev": "04713357a560b30100d050282610c0f636a699497cd52f3a03ecdd062720fb18",
-    "narHash": "sha256-SiOkl/KGeGXMANqe3CG36Qv4z2WOgKLzdQIgUQTUGaQ=",
-    "lastModified": 1798596031,
+    "rev": "290825288852eb12e39003cafc2f77bcbcd249ab7651d00e7f5d296419dde469",
+    "narHash": "sha256-90DxhA0rZ5Tn29CcCU7776djO+DxxSAEBRqd3QrN67E=",
+    "lastModified": 1798606580,
     "public": true
   },
   "base16": {
