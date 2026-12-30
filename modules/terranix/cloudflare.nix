@@ -1,18 +1,26 @@
 { config, lib, ... }:
 let
-  meta = config.flake.meta;
+  inherit (config.flake) meta;
   inherit (config.dns) hosts;
   proxies = lib.filter (node: node.PROXY != null && !node.TAILNET) config.dns.nodes;
 
   accountId = "1aeefdcd08c221dbe83c20913cc21c50";
-  zoneId = "b2fed9e9f7207a1067f88360e4011ed9";
+  zones = {
+    ${meta.domain} = "b2fed9e9f7207a1067f88360e4011ed9";
+    "anish.ing" = "dd2fdc953629146c935bc90d2f394f56";
+    "anish.zip" = "871d7d2fdee1f2826d9ffcd42d994134";
+    "anishpallati.com" = "55bb6e1ffd2d9b20b69ee2d65b961fcc";
+    "anishpallati.net" = "680402294bd00c2b8f3849e86c2a4969";
+  };
+
+  redirects = removeAttrs zones [ meta.domain ];
 
   # <name>.anish.land record for each node
   records =
     nodes: value: attrs:
     {
       for_each = lib.listToAttrs (map (node: lib.nameValuePair (label node) (value node)) nodes);
-      zone_id = zoneId;
+      zone_id = zones.${meta.domain};
       name = "\${each.key}.${meta.domain}";
     }
     // attrs;
@@ -105,34 +113,69 @@ in
                   ttl = 1;
                   proxied = true;
                 };
+
+                redirect = {
+                  for_each = redirects;
+                  zone_id = "\${each.value}";
+                  name = "\${each.key}";
+                  type = "AAAA";
+                  content = "100::";
+                  ttl = 1;
+                  proxied = true;
+                };
               };
+
+            resource.cloudflare_ruleset.redirect = {
+              for_each = redirects;
+              zone_id = "\${each.value}";
+              name = "redirect";
+              kind = "zone";
+              phase = "http_request_dynamic_redirect";
+              rules = [
+                {
+                  ref = "redirect";
+                  description = "Redirect to ${meta.domain}";
+                  expression = "true";
+                  action = "redirect";
+                  action_parameters.from_value = {
+                    status_code = 302;
+                    target_url.expression = ''concat("https://${meta.domain}", http.request.uri.path)'';
+                    preserve_query_string = true;
+                  };
+                }
+              ];
+            };
 
             resource.cloudflare_zone_setting = {
               always_use_https = {
-                zone_id = zoneId;
+                for_each = zones;
+                zone_id = "\${each.value}";
                 setting_id = "always_use_https";
                 value = "on";
               };
 
-              # tunnel services only, public services terminate tls at caddy
+              # proxied records only, public services terminate tls at caddy
               min_tls_version = {
-                zone_id = zoneId;
+                for_each = zones;
+                zone_id = "\${each.value}";
                 setting_id = "min_tls_version";
                 value = "1.3";
               };
             };
 
             resource.cloudflare_zone_dnssec.this = {
-              zone_id = zoneId;
+              for_each = zones;
+              zone_id = "\${each.value}";
               status = "active";
             };
 
             resource.porkbun_dnssec_record.this = {
-              domain = meta.domain;
-              key_tag = "\${tostring(cloudflare_zone_dnssec.this.key_tag)}";
-              alg = "\${cloudflare_zone_dnssec.this.algorithm}";
-              digest_type = "\${cloudflare_zone_dnssec.this.digest_type}";
-              digest = "\${cloudflare_zone_dnssec.this.digest}";
+              for_each = zones;
+              domain = "\${each.key}";
+              key_tag = "\${tostring(cloudflare_zone_dnssec.this[each.key].key_tag)}";
+              alg = "\${cloudflare_zone_dnssec.this[each.key].algorithm}";
+              digest_type = "\${cloudflare_zone_dnssec.this[each.key].digest_type}";
+              digest = "\${cloudflare_zone_dnssec.this[each.key].digest}";
             };
           }
         ];
