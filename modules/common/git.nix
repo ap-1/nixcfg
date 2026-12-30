@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  meta = config.flake.meta;
+  inherit (config.flake) meta;
 in
 {
   flake.modules.homeManager.common = { pkgs, ... }: {
@@ -15,8 +15,7 @@ in
 
       settings = {
         user = {
-          name = meta.name;
-          email = meta.email;
+          inherit (meta) name email;
         };
 
         init.defaultBranch = "main";
@@ -24,6 +23,11 @@ in
         push.autoSetupRemote = true;
         tag.gpgSign = true;
         color.ui = "auto";
+
+        alias = {
+          dl = "log -p --ext-diff";
+          ds = "show --ext-diff";
+        };
       };
     };
 
@@ -31,8 +35,7 @@ in
       enable = true;
       settings = {
         user = {
-          name = meta.name;
-          email = meta.email;
+          inherit (meta) name email;
         };
         signing = {
           backend = "gpg";
@@ -43,6 +46,12 @@ in
         ui.default-command = "log";
         templates.commit_trailers = "format_signed_off_by_trailer(self)";
       };
+    };
+
+    programs.difftastic = {
+      enable = true;
+      git.enable = true;
+      jujutsu.enable = true;
     };
 
     programs.gh = {
