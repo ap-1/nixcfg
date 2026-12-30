@@ -27,6 +27,7 @@
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nixpkgs-termfilepickers": "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers",
+    "nixpkgs-tsrs": "github:ap-1/nixpkgs?rev=747a6dcc15894517e3037e4a1f6f6e3457fa1712",
     "npb": "github:ap-1/npb/lix-remote-build-outcome",
     "oh-my-pi": "github:can1357/oh-my-pi",
     "preservation": "github:nix-community/preservation",
@@ -322,6 +323,15 @@
     "rev": "dbc99af6d2b1745951069081c6ca94c76f36da36",
     "narHash": "sha256-cuHteyXbrqwvKqWKPmz8vPxdskHhNJgRseLIYz1SZ5k=",
     "lastModified": 1796033699,
+    "public": true
+  },
+  "nixpkgs-tsrs": {
+    "type": "github",
+    "owner": "ap-1",
+    "repo": "nixpkgs",
+    "rev": "747a6dcc15894517e3037e4a1f6f6e3457fa1712",
+    "narHash": "sha256-53SRT+gDRmVBBWQxeD2N2AFwnD4g6wYEU2l97/QyGRQ=",
+    "lastModified": 1797931970,
     "public": true
   },
   "npb": {
