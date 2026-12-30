@@ -85,6 +85,10 @@ url = "github:nix-community/nixos-apple-silicon"
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
+# TODO: https://github.com/NixOS/nixpkgs/pull/598119
+[inputs.nixpkgs-sequoia]
+url = "github:ap-1/nixpkgs/sequoia-pqc"
+
 # TODO: https://github.com/NixOS/nixpkgs/pull/570308
 [inputs.nixpkgs-termfilepickers]
 url = "github:ap-1/nixpkgs/xdg-desktop-portal-termfilepickers"

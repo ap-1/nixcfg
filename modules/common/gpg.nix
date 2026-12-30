@@ -1,45 +1,15 @@
-{ config, ... }:
-let
-  inherit (config.flake) meta;
-
-  # nettle has no PQC, so use openssl
-  sqPqcOverlay = _: prev: {
-    sequoia-sq = prev.sequoia-sq.overrideAttrs (old: {
-      cargoBuildNoDefaultFeatures = true;
-      cargoBuildFeatures = [ "crypto-openssl" ];
-      doCheck = false;
-    });
-  };
-
-  # same for gpg-sq
-  chameleonPqcOverlay = _: prev: {
-    sequoia-chameleon-gnupg = prev.sequoia-chameleon-gnupg.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [ prev.openssl ];
-      cargoBuildNoDefaultFeatures = true;
-      cargoBuildFeatures = [ "crypto-openssl" ];
-    });
-  };
-in
+{ config, inputs, ... }:
 {
-  flake.modules.nixos.common.nixpkgs.overlays = [
-    sqPqcOverlay
-    chameleonPqcOverlay
-  ];
-  flake.modules.darwin.common.nixpkgs.overlays = [
-    sqPqcOverlay
-    chameleonPqcOverlay
-  ];
-
   flake.modules.homeManager.common =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
+      home.packages = with inputs.nixpkgs-sequoia.legacyPackages.${pkgs.stdenv.hostPlatform.system}; [
         sequoia-sq
         sequoia-chameleon-gnupg
       ];
 
       home.file.".gnupg/gpg.conf".text = ''
-        default-key ${meta.signingKey}
+        default-key ${config.flake.meta.signingKey}
       '';
 
       services.gpg-agent = {
