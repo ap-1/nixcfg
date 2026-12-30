@@ -48,7 +48,6 @@
           )
           signal-desktop
           jujutsu
-          rustup
           antigravity-cli
         ]
         ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
