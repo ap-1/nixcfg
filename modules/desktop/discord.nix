@@ -4,7 +4,6 @@
     "discord-phoenix-icons"
     "discord-phoenix-payload"
     "discord-phoenix-unwrapped"
-    "insert-dylib" # TODO: https://github.com/NixOS/nixpkgs/pull/607836
   ];
 
   flake.modules.homeManager.desktop = { pkgs, ... }: {
