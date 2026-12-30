@@ -15,5 +15,7 @@
         (declare-lode :system "autolith-pi-ai"
                       :source '(:file "${inputs.autolith-pi-ai}/"))
       '';
+
+      xdg.configFile."autolith/tui.lisp".source = ./tui.lisp;
     };
 }
