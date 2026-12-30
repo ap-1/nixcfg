@@ -3,6 +3,7 @@
     "agenix": "github:ryantm/agenix",
     "autolith": "github:lambda-symbolics/autolith",
     "autolith-acp": "github:ayatofrench/autolith-acp",
+    "autolith-pi-ai": "github:ap-1/autolith-pi-ai",
     "base16": "github:SenchoPens/base16.nix",
     "catppuccin": "github:catppuccin/nix",
     "cmuvpn": "github:ap-1/cmuvpn",
@@ -71,6 +72,15 @@
     "public": true,
     "tag": "v0.3.0",
     "version": "0.3.0"
+  },
+  "autolith-pi-ai": {
+    "type": "github",
+    "owner": "ap-1",
+    "repo": "autolith-pi-ai",
+    "rev": "04713357a560b30100d050282610c0f636a699497cd52f3a03ecdd062720fb18",
+    "narHash": "sha256-SiOkl/KGeGXMANqe3CG36Qv4z2WOgKLzdQIgUQTUGaQ=",
+    "lastModified": 1798596031,
+    "public": true
   },
   "base16": {
     "type": "github",

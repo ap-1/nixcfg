@@ -133,6 +133,9 @@ url = "github:ayatofrench/autolith-acp"
 type = "fetch"
 tag = "v{version}"
 
+[inputs.autolith-pi-ai]
+url = "github:ap-1/autolith-pi-ai"
+
 # TODO: https://github.com/juanfont/headscale/pull/3554
 [inputs.headscale]
 url = "github:juanfont/headscale"
