@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  meta = config.flake.meta;
+  inherit (config.flake) meta;
 
   # nettle has no PQC, so use openssl
   sqPqcOverlay = _: prev: {
@@ -11,22 +11,12 @@ let
     });
   };
 
-  # crypto-rust backend and a bumped lock pull sequoia-openpgp 2.4, so gpg-sq handles pqc keys
+  # same for gpg-sq
   chameleonPqcOverlay = _: prev: {
     sequoia-chameleon-gnupg = prev.sequoia-chameleon-gnupg.overrideAttrs (old: {
-      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.capnproto ];
-      cargoDeps = prev.rustPlatform.importCargoLock {
-        lockFile = ./Cargo.lock;
-      };
-      postPatch = (old.postPatch or "") + ''
-        cp ${./Cargo.lock} Cargo.lock
-      '';
+      buildInputs = (old.buildInputs or [ ]) ++ [ prev.openssl ];
       cargoBuildNoDefaultFeatures = true;
-      cargoBuildFeatures = [
-        "sequoia-openpgp/crypto-rust"
-        "sequoia-openpgp/allow-experimental-crypto"
-        "sequoia-openpgp/allow-variable-time-crypto"
-      ];
+      cargoBuildFeatures = [ "crypto-openssl" ];
     });
   };
 in
