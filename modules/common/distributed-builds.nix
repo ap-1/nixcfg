@@ -75,7 +75,7 @@ let
       programs.ssh = {
         knownHosts.nixbuild = {
           hostNames = [ nixbuild ];
-          publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIQCZc54poJ8vqawd8TraNryQeJnvH1eLpIDgbiqymM";
+          publicKeyFile = ../data/host-keys/nixbuild.mldsa44-ed25519.pub;
         };
         extraConfig = ''
           Host ${nixbuild}
