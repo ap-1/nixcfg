@@ -62,5 +62,10 @@
 
     # Unlock sudo via fingerprint
     security.pam.services.sudo_local.touchIdAuth = true;
+
+    # Allow turning sleep off and on without a password
+    security.sudo.extraConfig = ''
+      anish ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
+    '';
   };
 }
