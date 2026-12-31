@@ -4,6 +4,7 @@
     "autolith": "github:lambda-symbolics/autolith",
     "autolith-acp": "github:ayatofrench/autolith-acp",
     "autolith-pi-ai": "github:ap-1/autolith-pi-ai",
+    "autolith-rewind": "github:ap-1/autolith-rewind",
     "base16": "github:SenchoPens/base16.nix",
     "catppuccin": "github:catppuccin/nix",
     "cmuvpn": "github:ap-1/cmuvpn",
@@ -53,12 +54,12 @@
     "type": "github",
     "owner": "lambda-symbolics",
     "repo": "autolith",
-    "rev": "de5250d2f992aed7f8da0d2da3bf079badb9d16b",
-    "narHash": "sha256-VJuOwlC95LhIGc79yV6l1jFke3suto9Osed+mg28rg4=",
-    "lastModified": 1798525756,
+    "rev": "051753b50dcab67508f616c9572e5e54aa3d4f22",
+    "narHash": "sha256-d+vrppWhVYdIs6ltWTsX/5oE3fv7rZmr3TSaAMG9iOA=",
+    "lastModified": 1798670493,
     "public": true,
-    "tag": "v0.82.2",
-    "version": "0.82.2"
+    "tag": "v0.84.0",
+    "version": "0.84.0"
   },
   "autolith-acp": {
     "type": "github",
@@ -82,6 +83,19 @@
     "rev": "290825288852eb12e39003cafc2f77bcbcd249ab7651d00e7f5d296419dde469",
     "narHash": "sha256-90DxhA0rZ5Tn29CcCU7776djO+DxxSAEBRqd3QrN67E=",
     "lastModified": 1798606580,
+    "public": true
+  },
+  "autolith-rewind": {
+    "type": "github",
+    "owner": "ap-1",
+    "repo": "autolith-rewind",
+    "rev": "c42ac048d98bdf43144f888b9bf30a2957393a768ee3e94d6fe7b5f794f88b43",
+    "narHash": "sha256-tQm+QTXwK4yvxrWWaHdWBiHQ3Z0Y7QnL9hHRuu+vu2o=",
+    "lastModified": 1798686559,
+    "archive": {
+      "hash": "sha256-A5f1b3VqJq3IoxMX8Zn0GBAEreIyUpD4NX5OB7hqG3Y=",
+      "outHash": "sha256-GEKdk0SyChnkFo7c6hWr6iGUe1RNQ1x1+e8HSL+DRyw="
+    },
     "public": true
   },
   "base16": {

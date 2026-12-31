@@ -143,6 +143,10 @@ tag = "v{version}"
 [inputs.autolith-pi-ai]
 url = "github:ap-1/autolith-pi-ai"
 
+[inputs.autolith-rewind]
+url = "github:ap-1/autolith-rewind"
+type = "fetch"
+
 # TODO: https://github.com/juanfont/headscale/pull/3554
 [inputs.headscale]
 url = "github:juanfont/headscale"
