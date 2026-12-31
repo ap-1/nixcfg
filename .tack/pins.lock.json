@@ -89,12 +89,12 @@
     "type": "github",
     "owner": "ap-1",
     "repo": "autolith-rewind",
-    "rev": "c42ac048d98bdf43144f888b9bf30a2957393a768ee3e94d6fe7b5f794f88b43",
-    "narHash": "sha256-tQm+QTXwK4yvxrWWaHdWBiHQ3Z0Y7QnL9hHRuu+vu2o=",
-    "lastModified": 1798686559,
+    "rev": "e65e10d1e3067d3e33d053f0a56b3492719dab9bb5ee15635f64eb9a17a7e292",
+    "narHash": "sha256-dwNSGXMh7/UraBO0x836n3Dbhlb0QvigkYCHB3Bir9o=",
+    "lastModified": 1798695409,
     "archive": {
-      "hash": "sha256-A5f1b3VqJq3IoxMX8Zn0GBAEreIyUpD4NX5OB7hqG3Y=",
-      "outHash": "sha256-GEKdk0SyChnkFo7c6hWr6iGUe1RNQ1x1+e8HSL+DRyw="
+      "hash": "sha256-k8rkwo7CJAMm8bDwYXMYCSGl8+dBjat6pkkC+sXkAMU=",
+      "outHash": "sha256-Di+pF23aphRQs+g1N+rjLxdhJl7PnCvbznqFGaJgfrw="
     },
     "public": true
   },
