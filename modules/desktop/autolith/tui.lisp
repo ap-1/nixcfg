@@ -118,3 +118,15 @@
       ((or autolith-error world-protocol-error) (condition)
         (channel-view--failure view condition)
         nil))))
+
+;;;; -- Reasoning summaries --
+
+;; Show summaries in full.
+(setf *application-reasoning-summary-paragraph-limit*      most-positive-fixnum
+      *application-reasoning-summary-paragraph-word-limit* most-positive-fixnum)
+
+;; Stream summaries into the transcript instead of the short preview above the prompt.
+(sb-int:encapsulate 'terminal-channel-records--publish 'tui-stream-reasoning
+                    (lambda (publish renderer)
+                      (terminal-channel-records--flush-preview renderer)
+                      (funcall publish renderer)))
