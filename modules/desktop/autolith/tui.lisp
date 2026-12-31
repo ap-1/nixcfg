@@ -93,3 +93,28 @@
   nil)
 
 (setkey :undo '("Ctrl-Y" . "Undo the last edit to the draft."))
+
+;;;; -- Recall waiting messages --
+
+;; Empty Tab recalls the newest steering message, or the newest follow-up if there is no steering.
+;; TODO: https://github.com/lambda-symbolics/autolith/issues/415
+;; TODO: https://github.com/lambda-symbolics/autolith/issues/416
+(defmethod input-port-apply ((view channel-view) (action (eql ':edit-queue)) &optional payload)
+  (declare (ignore payload))
+  (unless (channel-view-read-only-p view)
+    (handler-case
+        (let* ((connection-id (channel-view--physical-id view))
+               (state         (channel-view--physical-call view ':state :connection-id connection-id))
+               (entry         (first (last (getf (getf state :queue) :entries)))))
+          (when entry
+            (channel-view--show-recalled
+             view
+             (list* :connection-id connection-id
+                    (channel-view--physical-call
+                     view ':cancel-input
+                     :connection-id connection-id
+                     :fields        (list :submission-id (getf entry :submission-id) :return-draft-p t))))
+            t))
+      ((or autolith-error world-protocol-error) (condition)
+        (channel-view--failure view condition)
+        nil))))
