@@ -57,7 +57,7 @@
              (step   (with-terminal-ui-locked (ui)
                        (list (line-editor-text editor)
                              (line-editor-cursor editor)
-                             (terminal-ui--copy-image-attachments (terminal-ui-image-attachments ui))))))
+                             (terminal-ui/copy-image-attachments (terminal-ui-image-attachments ui))))))
         (multiple-value-prog1 (call-next-method)
           (let ((state (alexandria:ensure-gethash editor *tui-undo-states* (cons nil nil)))
                 (text  (line-editor-text editor)))
@@ -82,42 +82,17 @@
       (if step
           (destructuring-bind (text cursor attachments) step
             (with-terminal-ui-locked (ui)
-              (terminal-ui--clear-completions ui)
-              (terminal-ui--end-completion ui)
+              (terminal-ui/clear-completions ui)
+              (terminal-ui/end-completion ui)
               (line-editor-set-text editor text :cursor cursor)
               (setf (terminal-ui-image-attachments ui)      attachments
                     (terminal-ui-completion-dismissed-p ui) t
                     (first state)                           nil)
-              (terminal-ui--repaint-live ui)))
+              (terminal-ui/repaint-live ui)))
           (terminal-ui-set-notice ui "Nothing to undo." :duration-seconds 2))))
   nil)
 
 (setkey :undo '("Ctrl-Y" . "Undo the last edit to the draft."))
-
-;;;; -- Recall waiting messages --
-
-;; Empty Tab recalls the newest steering message, or the newest follow-up if there is no steering.
-;; TODO: https://github.com/lambda-symbolics/autolith/issues/415
-;; TODO: https://github.com/lambda-symbolics/autolith/issues/416
-(defmethod input-port-apply ((view channel-view) (action (eql ':edit-queue)) &optional payload)
-  (declare (ignore payload))
-  (unless (channel-view-read-only-p view)
-    (handler-case
-        (let* ((connection-id (channel-view--physical-id view))
-               (state         (channel-view--physical-call view ':state :connection-id connection-id))
-               (entry         (first (last (getf (getf state :queue) :entries)))))
-          (when entry
-            (channel-view--show-recalled
-             view
-             (list* :connection-id connection-id
-                    (channel-view--physical-call
-                     view ':cancel-input
-                     :connection-id connection-id
-                     :fields        (list :submission-id (getf entry :submission-id) :return-draft-p t))))
-            t))
-      ((or autolith-error world-protocol-error) (condition)
-        (channel-view--failure view condition)
-        nil))))
 
 ;;;; -- Reasoning summaries --
 
@@ -126,7 +101,7 @@
       *application-reasoning-summary-paragraph-word-limit* most-positive-fixnum)
 
 ;; Stream summaries into the transcript instead of the short preview above the prompt.
-(sb-int:encapsulate 'terminal-channel-records--publish 'tui-stream-reasoning
+(sb-int:encapsulate 'terminal-channel-records/publish 'tui-stream-reasoning
                     (lambda (publish renderer)
-                      (terminal-channel-records--flush-preview renderer)
+                      (terminal-channel-records/flush-preview renderer)
                       (funcall publish renderer)))

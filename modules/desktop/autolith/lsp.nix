@@ -18,7 +18,6 @@
                       :source `(:file ,(namestring (asdf:system-source-directory "autolith"))))
       '';
 
-      # TODO: https://github.com/lambda-symbolics/cl-lsp/issues/1
       xdg.configFile."autolith/lsp.sexp".text = ''
         (:version 1
          :servers ((:name "rust-analyzer"
@@ -35,14 +34,18 @@
                    (:name "tsrs"
                     :command "${lib.getExe' tsrs "tsrs"}"
                     :arguments ("--lsp" "-stdio")
-                    :extensions (".ts" ".tsx" ".mts" ".cts" ".js" ".jsx" ".mjs" ".cjs")
-                    :language-id "plaintext"
+                    :extensions (".ts" ".mts" ".cts" (".tsx" "typescriptreact")
+                                 (".js" "javascript") (".mjs" "javascript") (".cjs" "javascript")
+                                 (".jsx" "javascriptreact"))
+                    :language-id "typescript"
                     :root-markers (".git"))
                    (:name "oxlint"
                     :command "${oxlint}"
                     :arguments ("--lsp")
-                    :extensions (".ts" ".tsx" ".mts" ".cts" ".js" ".jsx" ".mjs" ".cjs" ".svelte")
-                    :language-id "plaintext"
+                    :extensions (".ts" ".mts" ".cts" (".tsx" "typescriptreact")
+                                 (".js" "javascript") (".mjs" "javascript") (".cjs" "javascript")
+                                 (".jsx" "javascriptreact") (".svelte" "svelte"))
+                    :language-id "typescript"
                     :root-markers (".oxlintrc.json"))))
       '';
     };

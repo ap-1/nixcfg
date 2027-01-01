@@ -140,6 +140,10 @@ url = "github:ayatofrench/autolith-acp"
 type = "fetch"
 tag = "v{version}"
 
+[inputs.autolith-keep-awake]
+url = "github:ap-1/autolith-keep-awake"
+type = "fetch"
+
 [inputs.autolith-pi-ai]
 url = "github:ap-1/autolith-pi-ai"
 
